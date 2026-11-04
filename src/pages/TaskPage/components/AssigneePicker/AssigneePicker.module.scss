@@ -1,0 +1,9 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.actions {
+  padding: 0 var(--space-4);
+}

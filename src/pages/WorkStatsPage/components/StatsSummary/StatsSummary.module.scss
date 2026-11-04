@@ -1,0 +1,34 @@
+// Значення не переносимо: велика сума просто зсуває плитку на новий рядок
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4) 0;
+}
+
+.tile {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.label {
+  color: var(--color-subtitle);
+  font-size: var(--font-size-s);
+}
+
+.value {
+  font-size: var(--font-size-l);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.timing {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-s);
+}
+
+.late {
+  color: var(--color-status-yellow);
+}

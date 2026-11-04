@@ -1,0 +1,18 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.header {
+  padding: 0 var(--space-4);
+}
+
+.title {
+  font-size: var(--font-size-l);
+  font-weight: 600;
+}
+
+.subtitle {
+  color: var(--color-hint);
+}

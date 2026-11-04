@@ -1,0 +1,37 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.label {
+  color: var(--color-subtitle);
+  font-size: var(--font-size-s);
+}
+
+.textarea {
+  padding: var(--space-3);
+  background: color-mix(in srgb, var(--color-hint) 14%, transparent);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-s);
+  outline: none;
+  resize: vertical;
+
+  &:focus {
+    border-color: var(--color-button);
+  }
+
+  &::placeholder {
+    color: var(--color-hint);
+  }
+}
+
+.invalid,
+.invalid:focus {
+  border-color: var(--color-destructive);
+}
+
+.error {
+  color: var(--color-destructive);
+  font-size: var(--font-size-s);
+}

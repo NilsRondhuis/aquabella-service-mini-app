@@ -1,0 +1,22 @@
+.type,
+.note,
+.line {
+  display: block;
+}
+
+.type {
+  color: var(--color-text);
+}
+
+.note {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.overdue {
+  color: var(--color-destructive);
+  font-weight: 500;
+}

@@ -1,0 +1,70 @@
+@use './reset';
+
+// Кольори — тільки з теми Telegram (--tg-theme-*, їх ставить SDK). Fallback — світла тема Telegram
+:root {
+  --color-bg: var(--tg-theme-bg-color, #ffffff);
+  --color-bg-secondary: var(--tg-theme-secondary-bg-color, #f1f1f1);
+  --color-section-bg: var(--tg-theme-section-bg-color, var(--color-bg));
+  --color-section-header: var(--tg-theme-section-header-text-color, #168acd);
+  --color-separator: var(--tg-theme-section-separator-color, #e7e7e7);
+  --color-text: var(--tg-theme-text-color, #000000);
+  --color-hint: var(--tg-theme-hint-color, #999999);
+  --color-subtitle: var(--tg-theme-subtitle-text-color, var(--color-hint));
+  --color-link: var(--tg-theme-link-color, #168acd);
+  --color-accent: var(--tg-theme-accent-text-color, #168acd);
+  --color-button: var(--tg-theme-button-color, #40a7e3);
+  --color-button-text: var(--tg-theme-button-text-color, #ffffff);
+  --color-destructive: var(--tg-theme-destructive-text-color, #d14e4e);
+
+  // Статуси автомата — смислові кольори, однакові в обох темах
+  --color-status-green: #31b545;
+  --color-status-yellow: #f5a623;
+  --color-status-red: #e53935;
+  --color-status-none: #a0a0a0;
+
+  --safe-top: calc(var(--tg-viewport-safe-area-inset-top, 0px) + var(--tg-viewport-content-safe-area-inset-top, 0px));
+  --safe-bottom: calc(
+    var(--tg-viewport-safe-area-inset-bottom, 0px) + var(--tg-viewport-content-safe-area-inset-bottom, 0px)
+  );
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-size-s: 13px;
+  --font-size-m: 16px;
+  --font-size-l: 20px;
+
+  color-scheme: light dark;
+}
+
+html,
+body {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  font: var(--font-size-m) / 1.35 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  min-height: var(--tg-viewport-stable-height, 100dvh);
+  padding: var(--safe-top) 0 var(--safe-bottom);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}

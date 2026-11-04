@@ -1,0 +1,14 @@
+.line {
+  display: block;
+}
+
+.late {
+  color: var(--color-status-yellow);
+  font-weight: 500;
+}
+
+.price {
+  color: var(--color-text);
+  font-weight: 500;
+  white-space: nowrap;
+}

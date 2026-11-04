@@ -1,0 +1,56 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0 var(--space-4);
+}
+
+.title {
+  font-size: var(--font-size-l);
+  font-weight: 600;
+}
+
+.subtitle,
+.edited {
+  color: var(--color-subtitle);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.badge {
+  padding: 2px var(--space-2);
+  background: color-mix(in srgb, var(--color-hint) 18%, transparent);
+  border-radius: var(--radius-s);
+  font-size: var(--font-size-s);
+}
+
+.late {
+  background: color-mix(in srgb, var(--color-destructive) 18%, transparent);
+  color: var(--color-destructive);
+}
+
+.value {
+  color: var(--color-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.outOfRange {
+  color: var(--color-status-yellow);
+}
+
+.actions {
+  padding: 0 var(--space-4);
+}

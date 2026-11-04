@@ -1,0 +1,29 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.green {
+  background: var(--color-status-green);
+}
+
+.yellow {
+  background: var(--color-status-yellow);
+}
+
+.red {
+  background: var(--color-status-red);
+}
+
+// «Не перевірявся» — порожнє кільце, щоб відрізнялось не лише кольором
+.none {
+  border: 2px solid var(--color-status-none);
+}

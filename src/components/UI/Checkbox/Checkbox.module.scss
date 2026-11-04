@@ -1,0 +1,85 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+
+  &:active {
+    background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  }
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.box {
+  position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-hint);
+  border-radius: 6px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.input:checked + .box {
+  background: var(--color-button);
+  border-color: var(--color-button);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--color-button-text);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+}
+
+.input:focus-visible + .box {
+  outline: 2px solid var(--color-button);
+  outline-offset: 2px;
+}
+
+.label {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.description {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+// З описом назва — дрібним підписом над ним
+.text .label {
+  color: var(--color-hint);
+  font-size: var(--font-size-s);
+}
+
+// Довгий опис — галочка навпроти назви, а не посередині тексту
+.row:has(.text) {
+  align-items: flex-start;
+
+  .box {
+    margin-top: 2px;
+  }
+}

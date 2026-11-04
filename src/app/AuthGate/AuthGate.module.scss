@@ -1,0 +1,7 @@
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--tg-viewport-stable-height, 100dvh) - var(--safe-top) - var(--safe-bottom));
+  color: var(--color-hint);
+}

@@ -1,0 +1,33 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+
+  & + & {
+    border-top: 0.5px solid var(--color-separator);
+  }
+}
+
+.title,
+.subtitle {
+  height: 14px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-hint) 25%, transparent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.title {
+  width: 60%;
+}
+
+.subtitle {
+  width: 35%;
+  height: 11px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

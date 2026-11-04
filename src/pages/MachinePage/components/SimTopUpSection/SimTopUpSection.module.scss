@@ -1,0 +1,14 @@
+.due {
+  display: block;
+  color: var(--color-hint);
+  font-size: var(--font-size-s);
+}
+
+.urgent {
+  color: var(--color-status-yellow);
+  font-weight: 600;
+}
+
+.overdue {
+  color: var(--color-destructive);
+}

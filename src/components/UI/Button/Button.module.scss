@@ -1,0 +1,39 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-m);
+  font-weight: 600;
+  transition: opacity 0.15s;
+
+  &:active:not(:disabled) {
+    opacity: 0.7;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.primary {
+  background: var(--color-button);
+  color: var(--color-button-text);
+}
+
+.secondary {
+  background: color-mix(in srgb, var(--color-button) 15%, transparent);
+  color: var(--color-button);
+}
+
+.destructive {
+  background: color-mix(in srgb, var(--color-destructive) 15%, transparent);
+  color: var(--color-destructive);
+}
+
+.stretched {
+  width: 100%;
+}

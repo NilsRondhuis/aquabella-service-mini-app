@@ -1,0 +1,9 @@
+.value {
+  color: var(--color-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.outOfRange {
+  color: var(--color-status-yellow);
+}

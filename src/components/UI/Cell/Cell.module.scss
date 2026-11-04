@@ -1,0 +1,38 @@
+.cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+}
+
+.clickable:active {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.before,
+.after {
+  flex-shrink: 0;
+}
+
+.after {
+  color: var(--color-hint);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  color: var(--color-subtitle);
+  font-size: var(--font-size-s);
+}

@@ -1,0 +1,21 @@
+.notice {
+  margin: 0 var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-section-bg);
+  border-left: 3px solid;
+  border-radius: var(--radius-s);
+  overflow-wrap: anywhere;
+}
+
+.success {
+  border-color: var(--color-status-green);
+}
+
+.warning {
+  border-color: var(--color-status-yellow);
+}
+
+.error {
+  border-color: var(--color-destructive);
+  color: var(--color-destructive);
+}

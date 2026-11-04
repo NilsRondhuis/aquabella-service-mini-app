@@ -1,0 +1,39 @@
+.main {
+  display: flex;
+  align-items: center;
+
+  > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// Вимкнені — сірим (§6 ТЗ, A1)
+.inactive .main > :first-child {
+  opacity: 0.55;
+}
+
+.more {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  color: var(--color-hint);
+  font-size: 22px;
+  line-height: 1;
+
+  &:active {
+    background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  }
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-3);
+
+  button {
+    min-height: 40px;
+    padding: 0 var(--space-3);
+  }
+}

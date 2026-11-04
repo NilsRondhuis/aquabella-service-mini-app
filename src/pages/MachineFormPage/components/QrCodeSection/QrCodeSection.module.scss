@@ -1,0 +1,31 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.loading {
+  padding: var(--space-5);
+  color: var(--color-hint);
+}
+
+.image {
+  width: 100%;
+  max-width: 280px;
+  border-radius: var(--radius-s);
+  // QR чорний на білому — у темній темі теж має лишатися контрастним
+  background: #fff;
+}
+
+.link {
+  color: var(--color-hint);
+  font-size: var(--font-size-s);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.download {
+  font-weight: 600;
+}

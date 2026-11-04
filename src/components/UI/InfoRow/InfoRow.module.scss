@@ -1,0 +1,16 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+}
+
+.label {
+  color: var(--color-subtitle);
+  font-size: var(--font-size-s);
+}
+
+.value {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

@@ -1,0 +1,23 @@
+.replacement {
+  display: block;
+  max-width: 130px;
+  font-size: var(--font-size-s);
+  text-align: right;
+}
+
+.overdue {
+  color: var(--color-destructive);
+  font-weight: 500;
+}
+
+// Рядок стану мембрани під підзаголовком
+.membrane {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text);
+}
+
+.warning {
+  color: var(--color-status-yellow);
+  font-weight: 500;
+}

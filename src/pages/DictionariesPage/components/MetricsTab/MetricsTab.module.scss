@@ -1,0 +1,24 @@
+.add {
+  padding: var(--space-3) var(--space-4);
+}
+
+.preset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-link);
+  text-align: left;
+
+  &:active {
+    background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  }
+}
+
+.presetUnit {
+  color: var(--color-hint);
+  font-size: var(--font-size-s);
+}

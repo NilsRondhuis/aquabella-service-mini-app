@@ -1,0 +1,84 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-subtitle);
+  font-size: var(--font-size-s);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  // Напівпрозорий — видно і в секції, і на фоні сторінки
+  background: color-mix(in srgb, var(--color-hint) 14%, transparent);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-s);
+  transition: border-color 0.15s;
+
+  &:focus-within {
+    border-color: var(--color-button);
+  }
+}
+
+.warned,
+.warned:focus-within {
+  border-color: var(--color-status-yellow);
+}
+
+.invalid,
+.invalid:focus-within {
+  border-color: var(--color-destructive);
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3) 0;
+  background: none;
+  border: none;
+  outline: none;
+
+  &::placeholder {
+    color: var(--color-hint);
+  }
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  // iOS Safari без appearance: none тримає власну ширину поля дати й розпирає рядок
+  &[type='date'] {
+    min-height: 1.35em;
+    appearance: none;
+  }
+
+  &::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+
+.suffix {
+  flex-shrink: 0;
+  margin-left: var(--space-2);
+  color: var(--color-hint);
+}
+
+.hint {
+  color: var(--color-hint);
+  font-size: var(--font-size-s);
+}
+
+.warning {
+  color: var(--color-status-yellow);
+}
+
+.error {
+  color: var(--color-destructive);
+}
