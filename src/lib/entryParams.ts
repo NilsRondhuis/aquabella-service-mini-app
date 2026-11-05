@@ -1,6 +1,7 @@
 import { generatePath } from 'react-router'
 import { ROUTES } from '../constants/routes'
 import { TASK_TABS } from '../constants/task'
+import { USER_TABS } from '../constants/users'
 
 // Значення ?screen= з кнопок бота (§4 ТЗ)
 const SCREENS = {
@@ -10,6 +11,9 @@ const SCREENS = {
   MACHINE_NEW: 'machine-new',
   TASKS: 'tasks',
   TASK_NEW: 'task-new',
+  INCIDENT_NEW: 'incident-new',
+  SERVICERS: 'servicers',
+  MY_STATS: 'my-stats',
 } as const
 
 /** ?section= головної: з якого блоку почати */
@@ -49,12 +53,25 @@ export const getInitialPath = (search = window.location.search): string => {
       const tab = TASK_TABS.find((value) => value === status)
       return tab ? withQuery(ROUTES.ADMIN_TASKS, { status: tab }) : ROUTES.ADMIN_TASKS
     }
-    // «🔁 Повторна задача» під звітом у боті: machineId + type=followup
+    // «🔁 Повторна задача» під звітом: machineId + type=followup; «📌 Створити задачу» під проблемою: + incidentId
     case SCREENS.TASK_NEW: {
       const type = params.get('type')
-      const query = { ...(machineId && { machineId }), ...(type && { type }) }
+      const incidentId = params.get('incidentId')
+      const query = { ...(machineId && { machineId }), ...(type && { type }), ...(incidentId && { incidentId }) }
       return Object.keys(query).length ? withQuery(ROUTES.ADMIN_TASK_NEW, query) : ROUTES.ADMIN_TASK_NEW
     }
+    // Картка автомата в боті → «⚠️ Повідомити про проблему»: після успіху застосунок закривається
+    case SCREENS.INCIDENT_NEW:
+      if (!machineId) break
+      return generatePath(ROUTES.INCIDENT_NEW, { machineId })
+    // «👷 Сервісанти»: tab=stats — «Роботи за місяць»; без tab екран сам відкриє заявки, якщо вони є
+    case SCREENS.SERVICERS: {
+      const tab = USER_TABS.find((value) => value === params.get('tab'))
+      return tab ? withQuery(ROUTES.ADMIN_USERS, { tab }) : ROUTES.ADMIN_USERS
+    }
+    // «👤 Профіль» → «📊 Мої роботи за місяць» (будь-яка роль) — поточний місяць
+    case SCREENS.MY_STATS:
+      return ROUTES.MY_STATS
   }
 
   return ROUTES.HOME

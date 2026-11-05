@@ -1,0 +1,54 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+
+  & + & {
+    border-top: 1px solid var(--color-separator);
+  }
+}
+
+.name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  color: var(--color-hint);
+  font-weight: 400;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  color: var(--color-subtitle);
+  font-size: var(--font-size-s);
+}
+
+.phone {
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+// «Заблокувати» / «Розблокувати» — не на всю ширину, щоб не натиснути випадково
+.button {
+  flex: 0 1 200px;
+}
+
+// Заявка — дві кнопки на всю ширину: в один рядок на вузькому телефоні не влазять
+.wide {
+  flex-basis: 100%;
+}
+
+.self {
+  color: var(--color-hint);
+  font-size: var(--font-size-s);
+}

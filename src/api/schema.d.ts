@@ -376,6 +376,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/incidents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** (admin) Проблеми, нові першими (до 100) */
+        get: operations["listIncidents"];
+        put?: never;
+        /** Повідомити про проблему (будь-яка роль) */
+        post: operations["createIncident"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/incidents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Проблема (адмін або той, хто повідомив). Форма задачі з ?incidentId= бере звідси опис */
+        get: operations["getIncident"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/incidents/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** (admin) Закрити проблему без задачі */
+        post: operations["resolveIncident"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/photos": {
         parameters: {
             query?: never;
@@ -547,6 +599,41 @@ export interface components {
         };
         /** @enum {string} */
         Role: "admin" | "servicer";
+        /**
+         * @description yellow — є зауваження, автомат працює; red — критично / не працює. Стає статусом автомата, якщо серйозніший за поточний
+         * @enum {string}
+         */
+        IncidentSeverity: "yellow" | "red";
+        /** @enum {string} */
+        IncidentStatus: "open" | "resolved";
+        Incident: {
+            id: string;
+            machine: {
+                id?: string;
+                number?: number;
+                name?: string;
+            };
+            reportedBy: {
+                id?: string;
+                name?: string;
+            };
+            severity: components["schemas"]["IncidentSeverity"];
+            description: string;
+            photos: {
+                id?: string;
+                /** @example /api/photos/6717f0c2a1b2c3d4e5f60718 */
+                url?: string;
+            }[];
+            status: components["schemas"]["IncidentStatus"];
+            /** Format: date-time */
+            resolvedAt?: string | null;
+            /** @description Хто закрив: адмін вручну або сервісант звітом */
+            resolvedByName?: string | null;
+            /** @description Звіт, яким закрито (null — закрив адмін) */
+            resolvedByRecordId?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
         UserStats: {
             user: {
                 id?: string;
@@ -887,7 +974,7 @@ export interface components {
         };
         Settings: {
             /**
-             * @description За скільки днів до ТО нагадувати адміну
+             * @description За скільки днів до ТО й заміни компонентів нагадувати адміну
              * @example 2
              */
             reminderDaysBefore: number;
@@ -896,20 +983,16 @@ export interface components {
              * @example 3
              */
             defaultDueDays: number;
-            quietHours: {
-                /** @example 21:00 */
-                from: string;
-                /** @example 08:00 */
-                to: string;
-            };
+            /**
+             * @description Через скільки годин нагадати адміну, що задачу в групі ніхто не взяв
+             * @example 4
+             */
+            unclaimedTaskHours: number;
         };
         SettingsUpdate: {
             reminderDaysBefore?: number;
             defaultDueDays?: number;
-            quietHours?: {
-                from: string;
-                to: string;
-            };
+            unclaimedTaskHours?: number;
         };
         /**
          * @description done — виконано, partial — частково, not_done — не виконано, need_parts — потрібні запчастини
@@ -1971,6 +2054,115 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ServiceRecord"][];
+                };
+            };
+        };
+    };
+    listIncidents: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["IncidentStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Incident"][];
+                };
+            };
+        };
+    };
+    createIncident: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    machineId: string;
+                    severity: components["schemas"]["IncidentSeverity"];
+                    description: string;
+                    /** @description Спершу POST /api/photos з тим самим machineId; фото, вже прикріплене до звіту чи іншої проблеми, — 400 */
+                    photoIds?: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Створено; адміни отримали повідомлення */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Incident"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getIncident: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Incident"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    resolveIncident: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Incident"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            /** @description Уже закрита */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
                 };
             };
         };

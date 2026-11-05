@@ -5,6 +5,10 @@ import { MEMBRANE_METRIC_KEYS, MEMBRANE_WARNING_RATIO } from '../constants/machi
 /** «№3 · Космос» */
 export const getMachineTitle = ({ number, name }: Pick<Machine, 'number' | 'name'>) => `№${number} · ${name}`
 
+/** Автомат зі зв'язаних даних (статистика, проблема): видалений бекенд віддає неповним */
+export const getLinkedMachineTitle = ({ number, name }: { number?: number; name?: string }) =>
+  number === undefined ? (name ?? 'Автомат видалено') : getMachineTitle({ number, name: name ?? '' })
+
 /** Стан заміни компонента: «заміна через N дн.» / «прострочено». null — немає дати або періоду */
 export const getComponentReplacement = ({ installedAt, replaceEveryDays }: MachineComponent) => {
   if (!installedAt || !replaceEveryDays) return null

@@ -1,19 +1,12 @@
-import type { UserStatsItem } from '../../../../api/types'
 import { Cell } from '../../../../components/UI/Cell'
 import { Placeholder } from '../../../../components/UI/Placeholder'
 import { Section } from '../../../../components/UI/Section'
 import { TASK_TYPE_LABELS } from '../../../../constants/task'
 import { cn } from '../../../../lib/cn'
 import { formatDate, formatNumber } from '../../../../lib/format'
-import { getMachineTitle } from '../../../../lib/machine'
+import { getLinkedMachineTitle } from '../../../../lib/machine'
 import type { StatsItemsProps } from './StatsItems.types'
 import styles from './StatsItems.module.scss'
-
-// Автомат могли видалити — тоді бекенд віддає неповні дані
-const getItemMachineTitle = ({ machine }: UserStatsItem) =>
-  machine.number === undefined
-    ? (machine.name ?? 'Автомат видалено')
-    : getMachineTitle({ number: machine.number, name: machine.name ?? '' })
 
 /** Роботи місяця (від старих до нових): дата, автомат, тип, ціна, вчасно чи з простроченням. Тап → звіт */
 export const StatsItems = ({ items, onOpen }: StatsItemsProps) => (
@@ -38,7 +31,7 @@ export const StatsItems = ({ items, onOpen }: StatsItemsProps) => (
           }
           after={item.price !== null && <span className={styles.price}>{formatNumber(item.price)} грн</span>}
         >
-          {getItemMachineTitle(item)}
+          {getLinkedMachineTitle(item.machine)}
         </Cell>
       ))
     ) : (

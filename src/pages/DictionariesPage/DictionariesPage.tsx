@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router'
 import { Notice } from '../../components/UI/Notice'
 import { Tabs } from '../../components/UI/Tabs'
+import { useReplaceSearchParams } from '../../hooks/useReplaceSearchParams'
 import { MetricsTab } from './components/MetricsTab'
 import { WorkTypesTab } from './components/WorkTypesTab'
 import type { DictionaryResult, DictionaryTab } from './DictionariesPage.types'
@@ -20,7 +20,7 @@ const parseTab = (value: string | null): DictionaryTab => (value === 'works' ? '
  */
 export const DictionariesPage = () => {
   // Вкладка в адресі — «Назад» з інших екранів повертає на неї
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useReplaceSearchParams()
   const tab = parseTab(searchParams.get('tab'))
   const [result, setResult] = useState<DictionaryResult>()
 
@@ -39,7 +39,7 @@ export const DictionariesPage = () => {
         value={tab}
         onChange={(next) => {
           setResult(undefined)
-          setSearchParams({ tab: next }, { replace: true })
+          setSearchParams({ tab: next })
         }}
       />
 

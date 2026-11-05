@@ -31,6 +31,14 @@ export type TaskAdvice = Schemas['TaskAdvice']
 export type TaskStatus = Schemas['TaskStatus']
 export type TaskCreate = Schemas['TaskCreate']
 
+export type Incident = Schemas['Incident']
+export type IncidentSeverity = Schemas['IncidentSeverity']
+export type IncidentStatus = Schemas['IncidentStatus']
+export type IncidentCreate = operations['createIncident']['requestBody']['content']['application/json']
+
+export type Settings = Schemas['Settings']
+export type SettingsUpdate = Schemas['SettingsUpdate']
+
 export type UserStatus = Schemas['UserStatus']
 export type UserStats = Schemas['UserStats']
 export type UserStatsItem = UserStats['items'][number]

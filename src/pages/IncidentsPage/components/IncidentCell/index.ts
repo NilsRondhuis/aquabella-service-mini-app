@@ -1,0 +1,1 @@
+export { IncidentCell } from './IncidentCell'

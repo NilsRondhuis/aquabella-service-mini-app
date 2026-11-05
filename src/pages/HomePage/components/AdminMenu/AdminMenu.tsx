@@ -1,13 +1,17 @@
 import { useNavigate } from 'react-router'
+import { useIncidentsQuery } from '../../../../api/queries/incidents'
 import { useTaskCountsQuery } from '../../../../api/queries/tasks'
+import { useUsersQuery } from '../../../../api/queries/users'
 import { Cell } from '../../../../components/UI/Cell'
 import { Section } from '../../../../components/UI/Section'
 import { ROUTES } from '../../../../constants/routes'
 
-/** Меню адміна на головній (§6 ТЗ). Решта розділів з'явиться з екранами A3 і A5 */
+/** Меню адміна на головній (§6 ТЗ) */
 export const AdminMenu = () => {
   const navigate = useNavigate()
   const { data: counts } = useTaskCountsQuery()
+  const { data: openIncidents } = useIncidentsQuery('open')
+  const { data: pendingUsers } = useUsersQuery('pending')
 
   return (
     <Section header="Адміністрування">
@@ -21,17 +25,35 @@ export const AdminMenu = () => {
       <Cell before="📤" onClick={() => navigate(ROUTES.ADMIN_TASK_NEW)}>
         Нова задача
       </Cell>
+      <Cell
+        before="⚠️"
+        subtitle={openIncidents && (openIncidents.length ? `Відкриті: ${openIncidents.length}` : 'Відкритих немає')}
+        onClick={() => navigate(ROUTES.ADMIN_INCIDENTS)}
+      >
+        Проблеми
+      </Cell>
       <Cell before="🏭" subtitle="Редагування, вимкнення, видалення" onClick={() => navigate(ROUTES.ADMIN_MACHINES)}>
         Автомати
       </Cell>
       <Cell before="➕" onClick={() => navigate(ROUTES.ADMIN_MACHINE_NEW)}>
         Додати автомат
       </Cell>
-      <Cell before="📚" subtitle="Важливі показники для звіту та список робіт" onClick={() => navigate(ROUTES.ADMIN_DICTIONARIES)}>
+      <Cell
+        before="📚"
+        subtitle="Важливі показники для звіту та список робіт"
+        onClick={() => navigate(ROUTES.ADMIN_DICTIONARIES)}
+      >
         Довідники
       </Cell>
-      <Cell before="👷" subtitle="Хто скільки виконав і на яку суму" onClick={() => navigate(ROUTES.ADMIN_STATS)}>
-        Роботи за місяць
+      <Cell
+        before="👷"
+        subtitle={pendingUsers?.length ? `Нові заявки: ${pendingUsers.length}` : 'Заявки, блокування, роботи за місяць'}
+        onClick={() => navigate(ROUTES.ADMIN_USERS)}
+      >
+        Сервісанти
+      </Cell>
+      <Cell before="⚙️" subtitle="Нагадування й дедлайн задачі" onClick={() => navigate(ROUTES.ADMIN_SETTINGS)}>
+        Налаштування
       </Cell>
     </Section>
   )

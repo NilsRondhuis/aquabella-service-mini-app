@@ -1,0 +1,13 @@
+.line {
+  display: block;
+}
+
+// Перші рядки опису — повний текст у деталях
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

@@ -29,10 +29,15 @@ const TASK_TYPES = ['planned', 'incident', 'followup'] as const satisfies Task['
 export const parseTaskType = (value: string | null): Task['type'] | null =>
   TASK_TYPES.find((type) => type === value) ?? null
 
-export const createEmptyTaskForm = (machineId: string | null, type: Task['type'] | null): TaskFormValues => ({
+/** note — опис проблеми, якщо задачу створюють по ній (?incidentId=) */
+export const createEmptyTaskForm = (
+  machineId: string | null,
+  type: Task['type'] | null,
+  note = '',
+): TaskFormValues => ({
   machineId,
   type,
-  note: '',
+  note: note.slice(0, TASK_LIMITS.NOTE_MAX_LENGTH),
   works: [],
   advice: [],
   dueDate: null,
@@ -67,8 +72,8 @@ export const validateTaskForm = (values: ResolvedTaskForm): TaskFormErrors => {
  */
 const toPreviousAdvice = (advice: AdviceKey[], plan: MachineDetails['nextVisitPlan']): TaskCreate['previousAdvice'] => {
   const selected = new Set(advice)
+  // works не передаємо: поради щодо робіт адмін переносить у список робіт задачі
   const result: NonNullable<TaskCreate['previousAdvice']> = {
-    ...(selected.has('works') && plan.works?.trim() && { works: plan.works.trim() }),
     ...(selected.has('watchMetrics') && plan.watchMetrics?.length && { watchMetrics: plan.watchMetrics }),
     ...(selected.has('materials') && plan.materials?.trim() && { materials: plan.materials.trim() }),
     ...(selected.has('comment') && plan.comment?.trim() && { comment: plan.comment.trim() }),

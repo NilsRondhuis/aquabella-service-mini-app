@@ -32,3 +32,27 @@
   color: var(--color-hint);
   font-size: 18px;
 }
+
+// Роботи — лише для прочитання; як пункти з галочками нижче, вирівняно по їхньому тексту
+.works {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-4) var(--space-2) calc(var(--space-4) + 22px + var(--space-3));
+}
+
+.worksLabel {
+  color: var(--color-hint);
+  font-size: var(--font-size-s);
+}
+
+.worksText {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.worksHint {
+  margin-top: var(--space-1);
+  color: var(--color-hint);
+  font-size: 12px;
+}

@@ -26,6 +26,9 @@ export const TASK_TAB_LABELS: Record<TaskStatus, string> = {
   cancelled: 'Скасовані',
 }
 
+/** Пошук у списку робіт A7 — коли робіт більше за це число */
+export const WORK_SEARCH_FROM = 8
+
 /** Обмеження TaskCreate з openapi.yaml */
 export const TASK_LIMITS = {
   NOTE_MAX_LENGTH: 1000,

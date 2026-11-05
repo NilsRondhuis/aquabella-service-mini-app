@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, unwrap } from '../client'
 import type { ServiceRecordCreate } from '../types'
+import { incidentsQueryKey } from './incidents'
 import { machineQueryKey } from './machines'
 import { statsQueryKey } from './stats'
 import { tasksQueryKey } from './tasks'
@@ -33,9 +34,10 @@ export const useCreateServiceRecordMutation = () => {
 
   return useMutation({
     mutationFn: (body: ServiceRecordCreate) => unwrap(api.POST('/api/service-records', { body })),
-    // Задача закрита, картка автомата, історія й «Мої роботи» оновлені на бекенді
+    // Задача закрита, картка автомата, історія й «Мої роботи» оновлені, відкриті проблеми автомата закриті
     onSuccess: (record) =>
       Promise.all([
+        queryClient.invalidateQueries({ queryKey: incidentsQueryKey }),
         queryClient.invalidateQueries({ queryKey: tasksQueryKey }),
         queryClient.invalidateQueries({ queryKey: statsQueryKey }),
         queryClient.invalidateQueries({ queryKey: machineQueryKey(record.machineId) }),

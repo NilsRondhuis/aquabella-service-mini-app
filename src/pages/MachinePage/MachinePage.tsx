@@ -63,6 +63,15 @@ export const MachinePage = () => {
         <Button stretched onClick={() => navigate(generatePath(ROUTES.METERS, { machineId }))}>
           🔢 Лічильники
         </Button>
+        {machine.isActive && (
+          <Button
+            stretched
+            variant="secondary"
+            onClick={() => navigate(generatePath(ROUTES.INCIDENT_NEW, { machineId }))}
+          >
+            ⚠️ Повідомити про проблему
+          </Button>
+        )}
         {isAdmin && machine.isActive && (
           <Button
             stretched

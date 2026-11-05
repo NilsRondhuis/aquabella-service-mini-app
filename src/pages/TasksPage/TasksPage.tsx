@@ -1,4 +1,4 @@
-import { generatePath, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { generatePath, useLocation, useNavigate } from 'react-router'
 import { useTaskCountsQuery, useTasksQuery } from '../../api/queries/tasks'
 import { ErrorState } from '../../components/ErrorState'
 import { TaskCell } from '../../components/TaskCell'
@@ -10,6 +10,7 @@ import { Skeleton } from '../../components/UI/Skeleton'
 import { Tabs } from '../../components/UI/Tabs'
 import { ROUTES } from '../../constants/routes'
 import { TASK_TAB_LABELS, TASK_TABS } from '../../constants/task'
+import { useReplaceSearchParams } from '../../hooks/useReplaceSearchParams'
 import { getNotice } from '../../lib/navigationState'
 import styles from './TasksPage.module.scss'
 
@@ -26,7 +27,7 @@ const EMPTY_TEXT: Record<TaskTab, string> = {
 export const TasksPage = () => {
   const navigate = useNavigate()
   const { state } = useLocation()
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useReplaceSearchParams()
   const tab: TaskTab = TASK_TABS.find((value) => value === searchParams.get('status')) ?? 'open'
 
   const counts = useTaskCountsQuery()
@@ -62,7 +63,7 @@ export const TasksPage = () => {
         label="Статус задач"
         value={tab}
         // replace: перемикання вкладок не додає кроків для BackButton
-        onChange={(status) => setSearchParams({ status }, { replace: true })}
+        onChange={(status) => setSearchParams({ status })}
         items={TASK_TABS.map((value) => ({
           value,
           label: TASK_TAB_LABELS[value],
