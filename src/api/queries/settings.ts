@@ -4,7 +4,7 @@ import type { SettingsUpdate } from '../types'
 
 export const settingsQueryKey = ['settings'] as const
 
-/** (admin) Налаштування: нагадування про ТО, дедлайн задачі за замовчуванням, нагадування про невзяті задачі */
+/** Налаштування (читають усі — форма задачі бере defaultDueDays; змінює тільки адмін) */
 export const useSettingsQuery = () =>
   useQuery({
     queryKey: settingsQueryKey,

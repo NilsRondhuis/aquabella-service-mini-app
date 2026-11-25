@@ -6,6 +6,8 @@ export const ROUTES = {
   INCIDENT_NEW: '/machines/:machineId/incident',
   // Задача — для всіх ролей: сервісант заповнює звіт, адмін ще й керує
   TASK: '/tasks/:taskId',
+  // A7 «Нова задача» — для всіх ролей: сервісант відкриває з картки автомата
+  TASK_NEW: '/tasks/new',
   // Звіт тільки по задачі (§5 ТЗ, S3)
   REPORT: '/tasks/:taskId/report',
   // Перегляд надісланого звіту (історія автомата, виконана задача)
@@ -16,7 +18,6 @@ export const ROUTES = {
   ADMIN_MACHINE_NEW: '/admin/machines/new',
   ADMIN_MACHINE_EDIT: '/admin/machines/:machineId',
   ADMIN_TASKS: '/admin/tasks',
-  ADMIN_TASK_NEW: '/admin/tasks/new',
   ADMIN_INCIDENTS: '/admin/incidents',
   ADMIN_INCIDENT: '/admin/incidents/:incidentId',
   ADMIN_USERS: '/admin/users',

@@ -19,7 +19,6 @@ const adminRoutes = [
   { path: ROUTES.ADMIN_MACHINE_NEW, lazy: () => import('../../pages/MachineFormPage').then((m) => ({ Component: m.MachineFormPage })) },
   { path: ROUTES.ADMIN_MACHINE_EDIT, lazy: () => import('../../pages/MachineFormPage').then((m) => ({ Component: m.MachineFormPage })) },
   { path: ROUTES.ADMIN_TASKS, lazy: () => import('../../pages/TasksPage').then((m) => ({ Component: m.TasksPage })) },
-  { path: ROUTES.ADMIN_TASK_NEW, lazy: () => import('../../pages/TaskFormPage').then((m) => ({ Component: m.TaskFormPage })) },
   { path: ROUTES.ADMIN_DICTIONARIES, lazy: () => import('../../pages/DictionariesPage').then((m) => ({ Component: m.DictionariesPage })) },
   { path: ROUTES.ADMIN_INCIDENTS, lazy: () => import('../../pages/IncidentsPage').then((m) => ({ Component: m.IncidentsPage })) },
   { path: ROUTES.ADMIN_INCIDENT, lazy: () => import('../../pages/IncidentPage').then((m) => ({ Component: m.IncidentPage })) },
@@ -41,6 +40,8 @@ const createRouter = () =>
           { path: ROUTES.METERS, element: <MetersPage /> },
           { path: ROUTES.INCIDENT_NEW, element: <IncidentFormPage /> },
           { path: ROUTES.TASK, element: <TaskPage /> },
+          // Окремим чанком: сервісант відкриває форму рідко — тільки з картки автомата
+          { path: ROUTES.TASK_NEW, lazy: () => import('../../pages/TaskFormPage').then((m) => ({ Component: m.TaskFormPage })) },
           { path: ROUTES.REPORT, element: <ReportPage /> },
           { path: ROUTES.SERVICE_RECORD, element: <ServiceRecordPage /> },
           { path: ROUTES.MY_STATS, element: <WorkStatsPage /> },

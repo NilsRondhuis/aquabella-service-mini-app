@@ -2,6 +2,7 @@ import { useDictionaryMaps } from '../../../../api/queries/dictionaries'
 import { InfoRow } from '../../../../components/UI/InfoRow'
 import { Section } from '../../../../components/UI/Section'
 import { ADVICE_LABELS, TASK_TYPE_LABELS } from '../../../../constants/task'
+import { useCurrentUser } from '../../../../hooks/useCurrentUser'
 import { formatIsoDate, formatNumber, parseDecimal } from '../../../../lib/format'
 import { formatMetricValue, getMachineTitle } from '../../../../lib/machine'
 import { getAdviceItems } from '../../../../lib/task'
@@ -11,6 +12,7 @@ import styles from './TaskPreview.module.scss'
 /** Як задача виглядатиме в групі сервісантів (§6 ТЗ, A7) */
 export const TaskPreview = ({ values, machine }: TaskPreviewProps) => {
   const { metrics, workTypes } = useDictionaryMaps()
+  const { user } = useCurrentUser()
   const price = values.price.trim() ? parseDecimal(values.price) : null
   const advice = getAdviceItems(machine.nextVisitPlan, metrics).filter((item) => values.advice.includes(item.key))
 
@@ -43,6 +45,8 @@ export const TaskPreview = ({ values, machine }: TaskPreviewProps) => {
           {advice.map((item) => `${ADVICE_LABELS[item.key]}: ${item.text}`).join('\n')}
         </InfoRow>
       )}
+      {/* У групі внизу пропозиції — «Створив: …» */}
+      {user.name && <InfoRow label="Створив">{user.name}</InfoRow>}
     </Section>
   )
 }

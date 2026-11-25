@@ -24,7 +24,7 @@ import styles from './MachinePage.module.scss'
 
 /**
  * S2 — картка автомата. Звіту тут немає: він заповнюється тільки із задачі (§5 ТЗ).
- * Адміну — «Створити задачу», «Редагувати» (там же QR-код) і поповнення SIM
+ * Усім — «Створити задачу» (публікується в групі); адміну ще «Редагувати» (там же QR-код) і поповнення SIM
  */
 export const MachinePage = () => {
   const { machineId = '' } = useParams()
@@ -72,11 +72,11 @@ export const MachinePage = () => {
             ⚠️ Повідомити про проблему
           </Button>
         )}
-        {isAdmin && machine.isActive && (
+        {machine.isActive && (
           <Button
             stretched
             variant="secondary"
-            onClick={() => navigate(`${ROUTES.ADMIN_TASK_NEW}?${new URLSearchParams({ machineId })}`)}
+            onClick={() => navigate(`${ROUTES.TASK_NEW}?${new URLSearchParams({ machineId })}`)}
           >
             ➕ Створити задачу
           </Button>

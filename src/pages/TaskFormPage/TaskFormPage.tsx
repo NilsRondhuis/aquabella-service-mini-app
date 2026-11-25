@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { generatePath, useNavigate, useSearchParams } from 'react-router'
 import { getErrorText, isApiError } from '../../api/ApiError'
 import { useDictionariesQuery, useDictionaryMaps } from '../../api/queries/dictionaries'
 import { useIncidentQuery } from '../../api/queries/incidents'
@@ -21,6 +21,7 @@ import { Textarea } from '../../components/UI/Textarea'
 import { ROUTES } from '../../constants/routes'
 import { TASK_LIMITS, TASK_TYPE_LABELS, WORK_SEARCH_FROM } from '../../constants/task'
 import { useIsInitialScreen } from '../../hooks/useBackButton'
+import { useCurrentUser } from '../../hooks/useCurrentUser'
 import { useLeaveConfirmation } from '../../hooks/useLeaveConfirmation'
 import { addDays, formatDateTime, getToday } from '../../lib/format'
 import { createLocationState } from '../../lib/navigationState'
@@ -56,10 +57,14 @@ const scrollToFirstError = () =>
     document.querySelector('[aria-invalid="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
   )
 
-/** A7 — нова задача. Після публікації вона одразу з'являється в групі сервісантів */
+/**
+ * A7 — нова задача. Після публікації вона одразу з'являється в групі сервісантів.
+ * Сервісант (з картки автомата) — той самий флоу, але без додавання робіт у довідник
+ */
 const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
   const navigate = useNavigate()
   const isInitialScreen = useIsInitialScreen()
+  const { isAdmin } = useCurrentUser()
   const [searchParams] = useSearchParams()
   // Відкрито з картки автомата або з бота з machineId — автомат зафіксований
   const lockedMachineId = searchParams.get('machineId')
@@ -131,9 +136,13 @@ const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
       await mutation.mutateAsync(toTaskCreateBody(resolved, machine.data.nextVisitPlan))
       haptic.success()
       allowLeave()
-      navigate(`${ROUTES.ADMIN_TASKS}?${new URLSearchParams({ status: 'open' })}`, {
+      // Списку всіх задач сервісант не бачить — повертаємо на картку автомата
+      const target = isAdmin
+        ? `${ROUTES.ADMIN_TASKS}?${new URLSearchParams({ status: 'open' })}`
+        : generatePath(ROUTES.MACHINE, { machineId: machine.data.id })
+      navigate(target, {
         replace: true,
-        state: createLocationState({ entry: isInitialScreen, notice: 'Задачу опубліковано' }),
+        state: createLocationState({ entry: isInitialScreen, notice: 'Задачу опубліковано в групі' }),
       })
     } catch (error) {
       haptic.error()
@@ -257,7 +266,8 @@ const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
             ))}
           </div>
         )}
-        {dictionaries.data && (
+        {/* Довідник робіт поповнює тільки адмін */}
+        {isAdmin && dictionaries.data && (
           <NewWorkType
             workTypes={dictionaries.data.workTypes}
             // Щойно створену роботу одразу відмічаємо; пошук скидаємо, щоб її було видно

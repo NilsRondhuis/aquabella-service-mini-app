@@ -58,7 +58,7 @@ export const getInitialPath = (search = window.location.search): string => {
       const type = params.get('type')
       const incidentId = params.get('incidentId')
       const query = { ...(machineId && { machineId }), ...(type && { type }), ...(incidentId && { incidentId }) }
-      return Object.keys(query).length ? withQuery(ROUTES.ADMIN_TASK_NEW, query) : ROUTES.ADMIN_TASK_NEW
+      return Object.keys(query).length ? withQuery(ROUTES.TASK_NEW, query) : ROUTES.TASK_NEW
     }
     // Картка автомата в боті → «⚠️ Повідомити про проблему»: після успіху застосунок закривається
     case SCREENS.INCIDENT_NEW:

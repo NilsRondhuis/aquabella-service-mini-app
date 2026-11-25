@@ -78,7 +78,7 @@ export const IncidentPage = () => {
   const createTask = () => {
     if (!machineId) return
     const query = new URLSearchParams({ machineId, type: 'incident', incidentId: incident.id })
-    navigate(`${ROUTES.ADMIN_TASK_NEW}?${query}`)
+    navigate(`${ROUTES.TASK_NEW}?${query}`)
   }
 
   return (

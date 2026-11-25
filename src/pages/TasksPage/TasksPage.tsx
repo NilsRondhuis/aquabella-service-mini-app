@@ -54,7 +54,7 @@ export const TasksPage = () => {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1 className={styles.title}>Задачі</h1>
-        <Button onClick={() => navigate(ROUTES.ADMIN_TASK_NEW)}>➕ Нова</Button>
+        <Button onClick={() => navigate(ROUTES.TASK_NEW)}>➕ Нова</Button>
       </header>
 
       {notice && <Notice variant="success">✅ {notice}</Notice>}

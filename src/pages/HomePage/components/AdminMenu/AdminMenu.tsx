@@ -22,7 +22,7 @@ export const AdminMenu = () => {
       >
         Задачі
       </Cell>
-      <Cell before="📤" onClick={() => navigate(ROUTES.ADMIN_TASK_NEW)}>
+      <Cell before="📤" onClick={() => navigate(ROUTES.TASK_NEW)}>
         Нова задача
       </Cell>
       <Cell
