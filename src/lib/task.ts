@@ -2,13 +2,13 @@ import type { MetricDefinition, Task, TaskAdvice } from '../api/types'
 import { ACTIVE_TASK_STATUSES, ADVICE_KEYS, type AdviceKey } from '../constants/task'
 import { getMachineTitle } from './machine'
 
-/** Прострочена — тільки поки ще активна */
+/** Overdue — only while still active */
 export const isTaskOverdue = ({ status, dueAt }: Pick<Task, 'status' | 'dueAt'>) =>
   ACTIVE_TASK_STATUSES.includes(status) && new Date(dueAt) < new Date()
 
 export const isTaskActive = ({ status }: Pick<Task, 'status'>) => ACTIVE_TASK_STATUSES.includes(status)
 
-/** У Task.machine поля необов'язкові за схемою */
+/** Task.machine fields are optional in the schema */
 export const getTaskMachineTitle = ({ machine }: Pick<Task, 'machine'>) =>
   getMachineTitle({ number: machine.number ?? 0, name: machine.name ?? '' })
 
@@ -18,8 +18,8 @@ export interface AdviceItem {
 }
 
 /**
- * Непорожні пункти порад попереднього сервісанта текстом, як на картці автомата.
- * Джерело — machine.nextVisitPlan (форма задачі) або task.previousAdvice (деталі задачі)
+ * Non-empty items of the previous servicer's advice as text, like on the machine card.
+ * Source: machine.nextVisitPlan (task form) or task.previousAdvice (task details)
  */
 export const getAdviceItems = (advice: Partial<TaskAdvice>, metrics: Map<string, MetricDefinition>): AdviceItem[] => {
   const texts: Record<AdviceKey, string | undefined> = {

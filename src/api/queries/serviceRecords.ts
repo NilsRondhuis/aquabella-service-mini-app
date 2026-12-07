@@ -10,7 +10,7 @@ export const serviceRecordsQueryKey = ['serviceRecords'] as const
 
 const HISTORY_LIMIT = 3
 
-/** S2: останні звіти автомата (повна історія — у Google Sheets) */
+/** S2: latest reports for the machine (full history lives in Google Sheets) */
 export const useMachineServiceRecordsQuery = (machineId: string) =>
   useQuery({
     queryKey: [...serviceRecordsQueryKey, 'machine', machineId],
@@ -34,7 +34,7 @@ export const useCreateServiceRecordMutation = () => {
 
   return useMutation({
     mutationFn: (body: ServiceRecordCreate) => unwrap(api.POST('/api/service-records', { body })),
-    // Задача закрита, картка автомата, історія й «Мої роботи» оновлені, відкриті проблеми автомата закриті
+    // Task closed; machine card, history and "My work" refreshed; open incidents on the machine resolved
     onSuccess: (record) =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: incidentsQueryKey }),

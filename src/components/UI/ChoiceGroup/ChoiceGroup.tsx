@@ -2,7 +2,7 @@ import { cn } from '../../../lib/cn'
 import type { ChoiceGroupProps } from './ChoiceGroup.types'
 import styles from './ChoiceGroup.module.scss'
 
-/** Вибір одного з кількох варіантів великими кнопками (radiogroup) */
+/** Pick one of several options with large buttons (radiogroup) */
 export const ChoiceGroup = <T extends string>({ label, options, value, onChange, error }: ChoiceGroupProps<T>) => (
   <div className={styles.field}>
     <span className={styles.label}>{label}</span>

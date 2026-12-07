@@ -3,7 +3,7 @@ import { Section } from '../../../../components/UI/Section'
 import { formatDate } from '../../../../lib/format'
 import type { MachineSectionProps } from '../../MachinePage.types'
 
-/** Останній сервіс: дата, виконавець, роботи. Немає звітів — секції немає */
+/** Last service: date, servicer, work done. No reports — no section */
 export const LastServiceSection = ({ machine: { lastService } }: MachineSectionProps) => {
   if (!lastService?.at) return null
 

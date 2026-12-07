@@ -1,9 +1,9 @@
-// location.state застосунку. Memory-router не переживає перезавантаження, тож state — лише для переходів
+// App location.state. The memory router does not survive a reload, so state is only for transitions
 
 interface AppLocationState {
-  /** Екран замінив той, на який відкрили з бота: BackButton закриває застосунок */
+  /** This screen replaced the one opened from the bot: BackButton closes the app */
   entry?: boolean
-  /** Повідомлення, яке покаже наступний екран: «Задачу опубліковано» */
+  /** Message for the next screen to show: "Task published" */
   notice?: string
 }
 
@@ -14,7 +14,7 @@ export const isEntryState = (state: unknown) => asAppState(state).entry === true
 
 export const getNotice = (state: unknown) => asAppState(state).notice
 
-/** state для navigate(..., { replace: true }) після збереження форми */
+/** state for navigate(..., { replace: true }) after saving a form */
 export const createLocationState = ({ entry, notice }: AppLocationState): AppLocationState => ({
   ...(entry && { entry: true }),
   ...(notice && { notice }),

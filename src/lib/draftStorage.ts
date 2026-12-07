@@ -1,12 +1,12 @@
 import { deleteCloudStorageItem, getCloudStorageItem, setCloudStorageItem } from '@telegram-apps/sdk-react'
 import { isMockedTelegram } from './telegram'
 
-// Чернетки форм: localStorage — основне сховище (миттєво, той самий пристрій),
-// Telegram CloudStorage — копія, щоб чернетка пережила очищення WebView чи інший пристрій.
-// Обмеження CloudStorage: ключ тільки [A-Za-z0-9_-] до 128 символів, значення до 4096 символів
+// Form drafts: localStorage is the primary store (instant, same device),
+// Telegram CloudStorage is a copy, so the draft survives a WebView reset or a different device.
+// CloudStorage limits: key only [A-Za-z0-9_-] up to 128 chars, value up to 4096 chars
 
 const CLOUD_VALUE_MAX_LENGTH = 4096
-// Клієнт Telegram може не відповісти — не тримаємо форму
+// The Telegram client may never respond — do not block the form
 const CLOUD_TIMEOUT_MS = 1500
 
 const toCloudKey = (key: string) => key.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 128)
@@ -27,7 +27,7 @@ const readLocal = (key: string) => {
   }
 }
 
-/** Повертає збережене значення або null */
+/** Returns the stored value or null */
 export const loadDraft = async <T>(key: string): Promise<T | null> => {
   let raw = readLocal(key)
   if (!raw && canUseCloud()) {
@@ -51,7 +51,7 @@ export const saveDraft = (key: string, value: unknown) => {
   try {
     localStorage.setItem(key, raw)
   } catch {
-    // Переповнене або вимкнене сховище — лишається хмарна копія
+    // Storage is full or disabled — the cloud copy remains
   }
   if (canUseCloud() && raw.length <= CLOUD_VALUE_MAX_LENGTH) {
     withTimeout(setCloudStorageItem(toCloudKey(key), raw)).catch(() => undefined)
@@ -62,7 +62,7 @@ export const removeDraft = (key: string) => {
   try {
     localStorage.removeItem(key)
   } catch {
-    // ігноруємо
+    // ignore
   }
   if (canUseCloud()) withTimeout(deleteCloudStorageItem(toCloudKey(key))).catch(() => undefined)
 }

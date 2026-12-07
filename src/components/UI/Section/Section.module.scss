@@ -15,7 +15,7 @@
   background: var(--color-section-bg);
   border-radius: var(--radius-m);
 
-  // Розділювач між будь-якими рядками секції (Cell, InfoRow…)
+  // Divider between any section rows (Cell, InfoRow…)
   > * + * {
     border-top: 0.5px solid var(--color-separator);
   }

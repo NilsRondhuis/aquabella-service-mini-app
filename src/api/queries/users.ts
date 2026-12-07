@@ -5,7 +5,7 @@ import { statsQueryKey } from './stats'
 
 export const usersQueryKey = ['users'] as const
 
-/** (admin) Користувачі бота за статусом */
+/** (admin) Bot users by status */
 export const useUsersQuery = (status: UserStatus, { enabled = true } = {}) =>
   useQuery({
     queryKey: [...usersQueryKey, status],
@@ -14,8 +14,8 @@ export const useUsersQuery = (status: UserStatus, { enabled = true } = {}) =>
   })
 
 /**
- * (admin) A3: підтвердити / відхилити заявку, заблокувати / розблокувати.
- * Користувач переходить між вкладками, а «Роботи за місяць» показують тільки активних — оновлюємо все
+ * (admin) A3: approve / reject a request, block / unblock.
+ * The user moves between tabs, and "Monthly work" shows active users only — refresh everything
  */
 export const useUpdateUserStatusMutation = () => {
   const queryClient = useQueryClient()

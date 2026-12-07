@@ -3,7 +3,7 @@ import { cn } from '../../../../lib/cn'
 import type { DictionaryRowProps } from './DictionaryRow.types'
 import styles from './DictionaryRow.module.scss'
 
-/** Рядок довідника: тап розгортає редактор під ним. Вимкнені — сірим */
+/** Dictionary row: tap to expand the editor below it. Disabled ones are grey */
 export const DictionaryRow = ({ title, subtitle, isActive, isExpanded, onToggle, children }: DictionaryRowProps) => (
   <div className={cn(!isActive && styles.inactive)}>
     <div className={styles.cell}>

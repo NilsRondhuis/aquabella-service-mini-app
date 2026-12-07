@@ -7,7 +7,7 @@ import { Section } from '../../components/UI/Section'
 import { Skeleton } from '../../components/UI/Skeleton'
 import { MachineForm } from './components/MachineForm'
 
-/** A2: /admin/machines/new — створення, /admin/machines/:machineId — редагування */
+/** A2: /admin/machines/new — create, /admin/machines/:machineId — edit */
 export const MachineFormPage = () => {
   const { machineId = '' } = useParams()
   const { data: machine, error, isPending, refetch } = useMachineQuery(machineId)
@@ -24,6 +24,6 @@ export const MachineFormPage = () => {
     )
   }
 
-  // key: інший автомат — нова форма з його значеннями
+  // key: a different machine means a fresh form with its values
   return <MachineForm key={machine.id} machine={machine} />
 }

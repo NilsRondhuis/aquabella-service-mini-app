@@ -4,8 +4,8 @@ import type { ToggleSectionProps } from './ToggleSection.types'
 import styles from './ToggleSection.module.scss'
 
 /**
- * Необов'язковий блок форми: за замовчуванням згорнутий до перемикача,
- * увімкнули — поля з'являються в тій самій картці
+ * Optional form block: collapsed to a switch by default;
+ * once enabled, its fields appear in the same card
  */
 export const ToggleSection = ({ title, description, checked, onChange, footer, children }: ToggleSectionProps) => (
   <Section footer={checked ? footer : undefined}>

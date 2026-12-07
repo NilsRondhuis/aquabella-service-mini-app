@@ -25,7 +25,7 @@ const getSuccessText = ({ name, status }: User, next: NextStatus) => {
   return next === 'blocked' ? `${name}: заблоковано` : `${name}: розблоковано`
 }
 
-/** Вкладка A3 з користувачами одного статусу і діями над ними */
+/** A3 tab with users of one status and actions on them */
 export const UsersList = ({ status }: UsersListProps) => {
   const { user: me } = useCurrentUser()
   const { data: users, error, isPending, refetch } = useUsersQuery(status)

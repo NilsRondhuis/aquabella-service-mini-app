@@ -4,7 +4,7 @@ import { getMachineTitle } from '../../../../lib/machine'
 import type { MachineSectionProps } from '../../MachinePage.types'
 import styles from './MachineHeader.module.scss'
 
-/** Шапка: номер, назва, статус, statusNote */
+/** Header: number, name, status, statusNote */
 export const MachineHeader = ({ machine }: MachineSectionProps) => (
   <header className={styles.header}>
     <h1 className={styles.title}>{getMachineTitle(machine)}</h1>

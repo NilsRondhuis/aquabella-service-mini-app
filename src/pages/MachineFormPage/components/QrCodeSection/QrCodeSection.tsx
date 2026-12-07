@@ -8,12 +8,12 @@ import { Spinner } from '../../../../components/UI/Spinner'
 import type { QrCodeSectionProps } from './QrCodeSection.types'
 import styles from './QrCodeSection.module.scss'
 
-/** QR-код для наклейки на автомат (§6 ТЗ, A2). У боті цієї кнопки більше немає */
+/** QR code sticker for the machine (spec §6, A2). The bot no longer has this button */
 export const QrCodeSection = ({ machine }: QrCodeSectionProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const qr = useQuery({
     queryKey: ['machineQr', machine.id],
-    // object URL створюємо тут: відкликати його в cleanup ламає картинку в StrictMode
+    // Create the object URL here: revoking it in cleanup breaks the image in StrictMode
     queryFn: async ({ signal }) => {
       const { blob, deepLink } = await fetchMachineQr(machine.id, signal)
       return { blob, deepLink, src: URL.createObjectURL(blob) }
@@ -25,7 +25,7 @@ export const QrCodeSection = ({ machine }: QrCodeSectionProps) => {
 
   const fileName = `qr-${machine.number}.png`
   const file = qr.data && new File([qr.data.blob], fileName, { type: 'image/png' })
-  // Web Share з файлом — на телефоні це «Зберегти зображення» / переслати
+  // Web Share with a file — on a phone this is "Save image" / forward
   const canShare = Boolean(file && navigator.canShare?.({ files: [file] }))
 
   const share = () => {

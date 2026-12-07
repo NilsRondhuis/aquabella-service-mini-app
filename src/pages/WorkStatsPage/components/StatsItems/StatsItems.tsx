@@ -8,7 +8,7 @@ import { getLinkedMachineTitle } from '../../../../lib/machine'
 import type { StatsItemsProps } from './StatsItems.types'
 import styles from './StatsItems.module.scss'
 
-/** Роботи місяця (від старих до нових): дата, автомат, тип, ціна, вчасно чи з простроченням. Тап → звіт */
+/** The month's work (oldest to newest): date, machine, type, price, on time or overdue. Tap → report */
 export const StatsItems = ({ items, onOpen }: StatsItemsProps) => (
   <Section
     header={items.length ? `Роботи · ${items.length}` : 'Роботи'}

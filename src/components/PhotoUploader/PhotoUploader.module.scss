@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--space-3);
 
-  // Notice має власні бокові відступи для сторінки — тут вони зайві
+  // Notice has its own page-level side padding — not needed here
   > p {
     margin: 0;
   }

@@ -36,7 +36,7 @@ const SelectedMachine = ({ machineId, locked, onChange }: { machineId: string; l
   )
 }
 
-/** Вибір автомата пошуком. Показуємо першу сторінку результатів — далі уточнюють запитом */
+/** Pick a machine by search. Show the first page of results — users refine the query for more */
 export const MachinePicker = ({ selectedId, locked, error, onSelect }: MachinePickerProps) => {
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebouncedValue(search.trim())

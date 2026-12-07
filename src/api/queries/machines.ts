@@ -26,7 +26,7 @@ export const useMachinesInfiniteQuery = ({ search, includeInactive }: MachinesFi
       ),
     initialPageParam: 1,
     getNextPageParam: ({ page, pages }) => (page < pages ? page + 1 : undefined),
-    // Під час набору пошуку лишаємо старий список, а не скелетон
+    // While typing a search, keep the previous list instead of showing a skeleton
     placeholderData: keepPreviousData,
   })
 
@@ -39,18 +39,18 @@ export const useCreateMachineMutation = () => {
   })
 }
 
-/** (admin) PATCH — тільки змінені поля */
+/** (admin) PATCH — changed fields only */
 export const useUpdateMachineMutation = (id: string) => {
   const queryClient = useQueryClient()
 
   return useMutation({
     mutationFn: (body: MachineUpdate) => unwrap(api.PATCH('/api/machines/{id}', { params: { path: { id } }, body })),
-    // Відповідь без lastMeterReading — перезапитуємо картку, а не підставляємо
+    // The response has no lastMeterReading — refetch the card instead of patching the cache
     onSuccess: () => queryClient.invalidateQueries({ queryKey: machinesQueryKey }),
   })
 }
 
-/** (admin) Видалення незворотне: відкриті задачі скасовуються, історія лишається */
+/** (admin) Deletion is irreversible: open tasks are cancelled, history is kept */
 export const useDeleteMachineMutation = () => {
   const queryClient = useQueryClient()
 
@@ -66,7 +66,7 @@ export const useDeleteMachineMutation = () => {
   })
 }
 
-/** Порожній id — запит не робиться (автомат ще не вибрано) */
+/** Empty id — no request is made (no machine selected yet) */
 export const useMachineQuery = (id: string) =>
   useQuery({
     queryKey: machineQueryKey(id),

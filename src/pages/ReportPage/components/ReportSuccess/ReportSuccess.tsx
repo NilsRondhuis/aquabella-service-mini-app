@@ -8,7 +8,7 @@ import styles from './ReportSuccess.module.scss'
 
 const CLOSE_DELAY_MS = 2000
 
-/** «Звіт надіслано ✅» і закриття mini-app через 2 с — сервісант повертається в чат (§5 ТЗ) */
+/** "Report sent ✅" and closing the mini-app after 2 s — the servicer returns to the chat (spec §5) */
 export const ReportSuccess = () => {
   const navigate = useNavigate()
 
@@ -28,7 +28,7 @@ export const ReportSuccess = () => {
           <Button stretched onClick={closeApp}>
             Закрити
           </Button>
-          {/* Поза Telegram закрити нікуди — даємо повернутися */}
+          {/* Outside Telegram there is nothing to close — let the user go back */}
           {isMockedTelegram() && (
             <Button stretched variant="secondary" onClick={() => navigate(ROUTES.HOME, { replace: true })}>
               На головну

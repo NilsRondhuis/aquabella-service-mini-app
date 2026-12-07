@@ -14,7 +14,7 @@ const NUMBER_ERROR = 'Введіть число, напр. 15230 або 842,5'
 
 const getFieldError = (raw: string) => (raw.trim() && parseDecimal(raw) === null ? NUMBER_ERROR : undefined)
 
-/** Форма S4: світло й вода за поточний місяць */
+/** S4 form: electricity and water for the current month */
 export const MeterForm = ({ machineId, previous, onSaved }: MeterFormProps) => {
   const [electricity, setElectricity] = useState('')
   const [water, setWater] = useState('')
@@ -36,7 +36,7 @@ export const MeterForm = ({ machineId, previous, onSaved }: MeterFormProps) => {
       haptic.success()
       onSaved(reading)
     } catch (error) {
-      // 409: показання вже внесли — сторінка після оновлення історії покаже їх замість форми
+      // 409: readings already entered — after the history refresh the page shows them instead of the form
       if (isApiError(error, 409)) {
         haptic.warning()
         return
@@ -54,7 +54,7 @@ export const MeterForm = ({ machineId, previous, onSaved }: MeterFormProps) => {
       }
 
       haptic.error()
-      // 400 — повідомлення валідатора можна показати у формі (§7 ТЗ)
+      // 400 — the validator message can be shown in the form (spec §7)
       setSubmitError(isApiError(error, 400) ? error.message : getErrorText(error))
     }
   }

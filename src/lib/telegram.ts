@@ -24,8 +24,8 @@ let rawInitData: string | undefined
 let isMocked = false
 
 /**
- * Ініціалізує SDK: тема й safe area як CSS-змінні, expand, кнопки.
- * @returns false — застосунок відкрито не в Telegram
+ * Initializes the SDK: theme and safe area as CSS variables, expand, buttons.
+ * @returns false if the app was opened outside Telegram
  */
 export const initTelegram = async (): Promise<boolean> => {
   let devInitData: string | undefined
@@ -54,7 +54,7 @@ export const initTelegram = async (): Promise<boolean> => {
       bindViewportCssVars.ifAvailable()
       expandViewport.ifAvailable()
     } catch (error) {
-      // Без viewport застосунок працює, лише без safe-area змінних
+      // The app works without viewport, just without the safe-area variables
       console.error('Viewport mount failed', error)
     }
   }
@@ -63,10 +63,10 @@ export const initTelegram = async (): Promise<boolean> => {
   return true
 }
 
-/** Рядок initData без змін — для заголовка `Authorization: tma <initData>` */
+/** Raw initData string — for the `Authorization: tma <initData>` header */
 export const getRawInitData = () => rawInitData
 
-/** Dev поза Telegram: нативних кнопок і попапів немає — показуємо HTML-замінники */
+/** Dev outside Telegram: no native buttons or popups — show HTML substitutes */
 export const isMockedTelegram = () => isMocked
 
 export const haptic = {
@@ -86,7 +86,7 @@ interface ConfirmOptions {
 
 const CONFIRM_ID = 'confirm'
 
-/** Нативне підтвердження Telegram. true — користувач погодився */
+/** Native Telegram confirmation. true — the user agreed */
 export const confirmPopup = async ({ title, message, confirmText = 'Так', destructive }: ConfirmOptions) => {
   if (isMocked || !openPopup.isAvailable()) return window.confirm(title ? `${title}\n\n${message}` : message)
 
@@ -101,6 +101,6 @@ export const confirmPopup = async ({ title, message, confirmText = 'Так', des
   return buttonId === CONFIRM_ID
 }
 
-/** Telegram перепитає перед закриттям застосунку (незбережені зміни) */
+/** Telegram asks again before closing the app (unsaved changes) */
 export const setClosingConfirmation = (enabled: boolean) =>
   enabled ? enableClosingConfirmation.ifAvailable() : disableClosingConfirmation.ifAvailable()

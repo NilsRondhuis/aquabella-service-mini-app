@@ -9,7 +9,7 @@ interface SettingsField {
   hint: string
 }
 
-// Поля A5 з межами SettingsUpdate з openapi.yaml
+// A5 fields with SettingsUpdate bounds from openapi.yaml
 export const SETTINGS_FIELDS = [
   {
     key: 'reminderDaysBefore',
@@ -39,7 +39,7 @@ export const SETTINGS_FIELDS = [
 
 export type SettingsKey = (typeof SETTINGS_FIELDS)[number]['key']
 
-/** Рядки, як їх вводить адмін */
+/** Strings, as the admin types them */
 export type SettingsFormValues = Record<SettingsKey, string>
 
 export type SettingsErrors = Partial<Record<SettingsKey, string>>
@@ -61,7 +61,7 @@ export const validateSettingsForm = (values: SettingsFormValues): SettingsErrors
   return errors
 }
 
-/** PATCH тільки змінених полів. null — змін немає. Викликати після успішної валідації */
+/** PATCH with changed fields only. null — no changes. Call after successful validation */
 export const toSettingsUpdate = (settings: Settings, values: SettingsFormValues): SettingsUpdate | null => {
   const body: SettingsUpdate = {}
   for (const { key } of SETTINGS_FIELDS) {

@@ -1,4 +1,4 @@
-// Два поля в рядок; minmax(0, …) — щоб поля не розпирали колонку на вузькому екрані
+// Two fields per row; minmax(0, …) keeps fields from stretching the column on a narrow screen
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

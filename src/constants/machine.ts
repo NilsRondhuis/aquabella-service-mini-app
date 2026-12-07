@@ -11,7 +11,7 @@ export const MACHINE_STATUS_LABELS: Record<StatusKey, string> = {
   none: 'Не перевірявся',
 }
 
-/** Дві SIM точки (§6 ТЗ, A2): GSM-модем (зв'язок) і PayPass-термінал (оплата карткою) */
+/** Two SIM cards per site (spec §6, A2): GSM modem (connectivity) and PayPass terminal (card payments) */
 export const SIM_KEYS = ['gsm', 'payPass'] as const
 export type SimKey = (typeof SIM_KEYS)[number]
 
@@ -20,7 +20,7 @@ export const SIM_TITLES: Record<SimKey, string> = {
   payPass: 'PayPass-термінал (оплата карткою)',
 }
 
-/** За скільки днів до поповнення SIM підсвічувати — як нагадування в боті */
+/** How many days before a SIM top-up to highlight it — same as the bot reminder */
 export const SIM_TOP_UP_WARNING_DAYS = 2
 
 export const COMPONENT_KIND_LABELS: Record<MachineComponent['kind'], string> = {
@@ -31,16 +31,16 @@ export const COMPONENT_KIND_LABELS: Record<MachineComponent['kind'], string> = {
 }
 
 /**
- * Ключі показників мембрани в lastMetrics (§S2 ТЗ). TDS — тільки пермеату (одразу після мембрани):
- * TDS готової води залежить від постфільтрів і для оцінки мембрани не годиться
+ * Membrane metric keys in lastMetrics (spec S2). TDS is permeate only (right after the membrane):
+ * product-water TDS depends on post-filters and is useless for judging the membrane
  */
 export const MEMBRANE_METRIC_KEYS = {
   performance: 'membranePerformance',
   tds: 'permeateTds',
 } as const
 
-/** Падіння продуктивності або ріст TDS більше ніж на 30% від нової мембрани — підсвічуємо */
+/** Highlight a performance drop or TDS rise of more than 30% vs. the new membrane */
 export const MEMBRANE_WARNING_RATIO = 0.3
 
-/** Швидкі кнопки періоду сервісу, днів (§6 ТЗ, A2) */
+/** Quick buttons for the service period, in days (spec §6, A2) */
 export const SERVICE_PERIOD_QUICK_DAYS = [7, 14, 30, 60] as const

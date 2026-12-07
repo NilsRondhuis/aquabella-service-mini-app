@@ -12,7 +12,7 @@ const getDueText = (days: number) => {
   return `через ${pluralDays(days)}`
 }
 
-/** Поповнення SIM — дати бачить тільки адмін (бекенд іншим їх не віддає) */
+/** SIM top-ups — only admins see the dates (the backend does not return them to others) */
 export const SimTopUpSection = ({ machine }: MachineSectionProps) => {
   const sims = SIM_KEYS.filter((key) => machine[key].toppedUpAt || machine[key].nextTopUpAt)
   if (!sims.length) return null

@@ -10,7 +10,7 @@ import type {
 } from '../../api/types'
 import { addDays, getToday, parseDecimal } from '../../lib/format'
 
-// Стан форми S3 — те, що вводить сервісант. У запит перетворює toServiceRecordBody
+// S3 form state — what the servicer enters. Converted to a request by toServiceRecordBody
 
 export type ReportStatus = ServiceRecordCreate['status']
 
@@ -19,7 +19,7 @@ export interface WorkEntry {
   note: string
 }
 
-/** Необов'язкові блоки звіту: вимкнений блок не показується і не йде в запит */
+/** Optional report blocks: a disabled block is hidden and not sent */
 export interface ReportSections {
   metrics: boolean
   replacedComponents: boolean
@@ -36,20 +36,20 @@ export const EMPTY_SECTIONS: ReportSections = {
 
 export interface ReportFormValues {
   sections: ReportSections
-  /** number/text — рядок як введено; bool — перемикач */
+  /** number/text — the string as typed; bool — a switch */
   metrics: Record<string, string | boolean>
-  /** Тільки відмічені роботи */
+  /** Checked work types only */
   works: Record<string, WorkEntry>
-  /** Обов'язковий у кожному звіті — за замовчуванням «Норма» */
+  /** Required in every report — defaults to "Normal" */
   status: ReportStatus
   statusNote: string
-  /** Уже завантажені фото — їхні id підуть у photoIds */
+  /** Already uploaded photos — their ids go into photoIds */
   photos: Photo[]
-  /** id компонентів автомата, які замінили — бекенд перезапустить їм відлік заміни */
+  /** ids of the replaced machine components — the backend restarts their replacement countdown */
   replacedComponents: string[]
   nextVisit: {
     date: string
-    /** Вільний текст: що зробити наступного разу (довідником не обмежено) */
+    /** Free text: what to do next time (not limited to the dictionary) */
     works: string
     watchMetrics: string[]
     materials: string
@@ -57,10 +57,10 @@ export interface ReportFormValues {
   }
 }
 
-/** Ключ — `metrics.<key>`, `works.<key>.note`, `statusNote`, `nextVisit.date` тощо */
+/** Key — `metrics.<key>`, `works.<key>.note`, `statusNote`, `nextVisit.date`, etc. */
 export type ReportErrors = Partial<Record<string, string>>
 
-// Обмеження ServiceRecordCreate з openapi.yaml
+// ServiceRecordCreate limits from openapi.yaml
 export const REPORT_LIMITS = {
   WORK_NOTE: 500,
   STATUS_NOTE: 1000,
@@ -91,7 +91,7 @@ export const createInitialReport = ({ task, machine, dictionaries }: ReportConte
       dictionaries.metrics.map((metric) => [metric.key, metric.type === 'bool' ? false : '']),
     ),
     works: Object.fromEntries(
-      // Наперед відмічаємо тільки роботи задачі
+      // Pre-check only the task's work types
       task.works.filter((key) => activeWorks.has(key)).map((key) => [key, { result: 'done', note: '' }]),
     ),
     status: 'green',
@@ -109,15 +109,15 @@ export const createInitialReport = ({ task, machine, dictionaries }: ReportConte
 }
 
 /**
- * Чернетку зі старим довідником доповнюємо новими показниками й чистимо від вимкнених робіт.
- * ?? — чернетки старіших версій форми без цих полів
+ * A draft made with an old dictionary gets new metrics added and disabled work types removed.
+ * ?? — drafts from older form versions without these fields
  */
 export const mergeDraft = (initial: ReportFormValues, draft: ReportFormValues): ReportFormValues => ({
   ...draft,
   sections: { ...initial.sections, ...draft.sections },
   status: draft.status ?? initial.status,
   replacedComponents: draft.replacedComponents ?? [],
-  // До v0.13 тут був масив ключів робіт
+  // Before v0.13 this was an array of work type keys
   nextVisit: {
     ...draft.nextVisit,
     works: typeof draft.nextVisit.works === 'string' ? draft.nextVisit.works : '',
@@ -134,7 +134,7 @@ const isFilled = (value: string | boolean | undefined) =>
 export const validateReport = (values: ReportFormValues, metrics: MetricDefinition[]): ReportErrors => {
   const errors: ReportErrors = {}
 
-  // Усі показники необов'язкові — перевіряємо тільки формат заповнених
+  // All metrics are optional — only validate the format of filled ones
   for (const metric of values.sections.metrics ? metrics : []) {
     const value = values.metrics[metric.key]
     if (metric.type === 'number' && typeof value === 'string' && value.trim() && parseDecimal(value) === null) {
@@ -161,7 +161,7 @@ export const validateReport = (values: ReportFormValues, metrics: MetricDefiniti
   return errors
 }
 
-/** Тіло POST /api/service-records. Тільки активні ключі довідника — невідомі бекенд відхиляє з 400 */
+/** POST /api/service-records body. Active dictionary keys only — the backend rejects unknown ones with 400 */
 export const toServiceRecordBody = (
   values: ReportFormValues,
   { task, machine, dictionaries }: ReportContext,
@@ -204,7 +204,7 @@ export const toServiceRecordBody = (
   }
 }
 
-/** Що ще заповнити — під кнопкою, поки MainButton неактивна */
+/** What is still missing — shown under the button while MainButton is disabled */
 export const describeMissing = (errors: ReportErrors, uploading: number) => {
   const items: string[] = []
   if (errors.statusNote) items.push('опис проблеми')

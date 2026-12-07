@@ -1,4 +1,4 @@
-// Сірим лише сам рядок — редактор вимкненого запису має бути добре видно
+// Only the row itself is greyed out — the editor of a disabled entry must stay clearly visible
 .inactive .cell {
   opacity: 0.55;
 }

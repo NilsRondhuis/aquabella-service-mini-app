@@ -9,7 +9,7 @@ import { ROLE_LABELS } from '../../../../constants/roles'
 import type { AssigneePickerProps } from './AssigneePicker.types'
 import styles from './AssigneePicker.module.scss'
 
-/** Вибір виконавця: активні користувачі (адмін теж може виконувати) */
+/** Assignee picker: active users (admins can do tasks too) */
 export const AssigneePicker = ({ currentAssigneeId, disabled, onSelect, onCancel }: AssigneePickerProps) => {
   const { data: users, error, isPending, refetch } = useUsersQuery('active')
 

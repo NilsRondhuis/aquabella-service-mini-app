@@ -8,7 +8,7 @@ import styles from './StatusStep.module.scss'
 
 const STATUSES = Object.keys(REPORT_STATUS_LABELS) as ReportStatus[]
 
-/** Три великі кнопки стану (за замовчуванням «Норма» — стан іде в кожному звіті). Для 🟡/🔴 опис обов'язковий */
+/** Three large condition buttons (default "Normal" — every report includes a condition). A description is required for 🟡/🔴 */
 export const StatusStep = ({ status, statusNote, errors, onStatusChange, onNoteChange }: StatusStepProps) => {
   const noteRequired = isStatusNoteRequired(status)
 

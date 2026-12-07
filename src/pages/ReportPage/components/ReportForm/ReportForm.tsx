@@ -38,14 +38,14 @@ const SUBMIT_ERRORS: Partial<Record<number, string>> = {
   409: 'Звіт по цій задачі вже надіслано або задача вже не в роботі',
 }
 
-// 400: бекенд перелічує всі проблеми через «; » — показуємо списком (§7 ТЗ дозволяє для форм)
+// 400: the backend lists all problems separated by "; " — show them as a list (spec §7 allows this for forms)
 const getSubmitErrors = (error: unknown): string[] => {
   if (isApiError(error, 400)) return error.message.split('; ').filter(Boolean)
   const status = isApiError(error) ? error.status : undefined
   return [(status !== undefined && SUBMIT_ERRORS[status]) || getErrorText(error)]
 }
 
-/** S3 — звіт по задачі: показники, роботи, стан, фото, наступний візит. Чернетка зберігається на ходу */
+/** S3 — task report: metrics, work, condition, photos, next visit. The draft is saved as you go */
 export const ReportForm = ({ task, machine, dictionaries, draft, onSubmitted }: ReportFormProps) => {
   const draftKey = getReportDraftKey(task.id)
   const [initialValues] = useState(() => createInitialReport({ task, machine, dictionaries }))
@@ -57,7 +57,7 @@ export const ReportForm = ({ task, machine, dictionaries, draft, onSubmitted }: 
   const [submitErrors, setSubmitErrors] = useState<string[]>([])
   const mutation = useCreateServiceRecordMutation()
 
-  // Чернетка — за кожною зміною, з невеликою затримкою. Порожню форму не зберігаємо
+  // Save the draft on every change, with a small delay. An empty form is not saved
   useEffect(() => {
     if (JSON.stringify(values) === JSON.stringify(initialValues)) return
     const timer = setTimeout(() => {
@@ -68,7 +68,7 @@ export const ReportForm = ({ task, machine, dictionaries, draft, onSubmitted }: 
   }, [values, initialValues, draftKey])
 
   const errors = validateReport(values, dictionaries.metrics)
-  // Фото, що ще вантажаться, чекаємо тільки коли блок фото увімкнено
+  // Wait for uploading photos only when the photo block is enabled
   const uploading = values.sections.photos ? pending.filter((item) => !item.error).length : 0
   const missing = describeMissing(errors, uploading)
   const canSubmit = !missing.length && !mutation.isPending
@@ -102,7 +102,7 @@ export const ReportForm = ({ task, machine, dictionaries, draft, onSubmitted }: 
       onSubmitted()
     } catch (error) {
       haptic.error()
-      // Звіт уже неможливий — чернетка більше не знадобиться
+      // A report is no longer possible — the draft will not be needed
       if (isApiError(error, 403) || isApiError(error, 409)) removeDraft(draftKey)
       setSubmitErrors(getSubmitErrors(error))
     }
@@ -167,7 +167,7 @@ export const ReportForm = ({ task, machine, dictionaries, draft, onSubmitted }: 
         suggestPhotos={isStatusNoteRequired(values.status)}
         enabled={values.sections.photos}
         onEnabledChange={setSection('photos')}
-        // Фото вантажаться паралельно — тільки функціональні оновлення
+        // Photos upload in parallel — functional updates only
         onUploaded={(photo) => setValues((current) => ({ ...current, photos: [...current.photos, photo] }))}
         onRemove={(photoId) =>
           setValues((current) => ({ ...current, photos: current.photos.filter((photo) => photo.id !== photoId) }))

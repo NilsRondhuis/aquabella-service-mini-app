@@ -3,10 +3,10 @@ import { getRawInitData } from '../lib/telegram'
 import { ApiError } from './ApiError'
 import type { paths } from './schema'
 
-// У dev — відносний /api через proxy Vite; у production — VITE_API_URL
+// Dev: relative /api through the Vite proxy; production: VITE_API_URL
 export const API_BASE_URL = import.meta.env.VITE_API_URL ?? ''
 
-/** `tma <initData>` — для запитів поза openapi-fetch (XHR з прогресом, байти фото) */
+/** `tma <initData>` for requests outside openapi-fetch (XHR with progress, photo bytes) */
 export const getAuthorizationHeader = () => {
   const initData = getRawInitData()
   return initData ? `tma ${initData}` : undefined
@@ -25,7 +25,7 @@ api.use(authMiddleware)
 
 type ApiResult<T> = { data?: T; error?: unknown; response: Response }
 
-/** Повертає `data` або кидає ApiError — для queryFn / mutationFn */
+/** Returns `data` or throws ApiError — for queryFn / mutationFn */
 export const unwrap = async <T>(request: Promise<ApiResult<T>>): Promise<T> => {
   let result: ApiResult<T>
   try {

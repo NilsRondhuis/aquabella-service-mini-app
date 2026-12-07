@@ -6,7 +6,7 @@ import styles from './SimCardFields.module.scss'
 
 const QUICK_PERIODS = [1, 3] as const
 
-/** Блок SIM-картки: номер і дати поповнення. «+1 міс.» / «+3 міс.» — від дати поповнення (або сьогодні) */
+/** SIM card block: number and top-up dates. "+1 міс." / "+3 міс." count from the top-up date (or today) */
 export const SimCardFields = ({ simKey, title, value, errors, onChange }: SimCardFieldsProps) => (
   <fieldset className={styles.block}>
     <legend className={styles.legend}>{title}</legend>

@@ -69,13 +69,13 @@
   white-space: pre-line;
 }
 
-// З описом назва — дрібним підписом над ним
+// With a description, the label becomes a small caption above it
 .text .label {
   color: var(--color-hint);
   font-size: var(--font-size-s);
 }
 
-// Довгий опис — галочка навпроти назви, а не посередині тексту
+// Long description — checkmark aligned with the label, not the middle of the text
 .row:has(.text) {
   align-items: flex-start;
 

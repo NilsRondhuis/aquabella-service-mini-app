@@ -1,5 +1,5 @@
 export interface AssigneePickerProps {
-  /** Поточний виконавець — позначається в списку */
+  /** Current assignee — marked in the list */
   currentAssigneeId?: string
   disabled: boolean
   onSelect: (user: { id: string; name: string }) => void

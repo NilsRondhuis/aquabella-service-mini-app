@@ -5,7 +5,7 @@ import styles from './StatsSummary.module.scss'
 
 const FOOTER = 'Сума — за цінами задач (без ціни — 0). «Зараз у роботі» не залежить від місяця'
 
-/** Підсумок місяця: виконано (вчасно / з простроченням), сума, зараз у роботі */
+/** Month summary: done (on time / overdue), total amount, in progress now */
 export const StatsSummary = ({ stats }: StatsSummaryProps) => {
   const tiles = [
     { label: 'Виконано', value: formatNumber(stats.done) },

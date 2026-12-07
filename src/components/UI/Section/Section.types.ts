@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 export interface SectionProps {
   header?: ReactNode
   footer?: ReactNode
-  /** Виділити рамкою — головне на екрані */
+  /** Highlight with a border — the main thing on the screen */
   accent?: boolean
   children: ReactNode
 }

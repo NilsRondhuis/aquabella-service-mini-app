@@ -1,6 +1,6 @@
 import type { Settings } from '../../../../api/types'
 
 export interface SettingsFormProps {
-  /** Збережені значення — з ними порівнюємо, що змінилось */
+  /** Saved values — compared against to detect changes */
   settings: Settings
 }

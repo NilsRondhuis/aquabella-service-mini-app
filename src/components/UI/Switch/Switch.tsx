@@ -1,7 +1,7 @@
 import type { SwitchProps } from './Switch.types'
 import styles from './Switch.module.scss'
 
-/** Перемикач: весь рядок клікабельний, під капотом — checkbox */
+/** Switch: the whole row is clickable, a checkbox under the hood */
 export const Switch = ({ label, description, checked, onChange }: SwitchProps) => (
   <label className={styles.row}>
     <span className={styles.text}>

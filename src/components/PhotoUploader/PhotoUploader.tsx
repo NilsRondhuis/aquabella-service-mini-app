@@ -68,7 +68,7 @@ const PendingThumb = ({ item, onRemove, onRetry }: PendingThumbProps) => (
   </div>
 )
 
-/** Сітка фото: стискаємо до ~1600 px і вантажимо одразу після вибору (звіт S3, проблема S5) */
+/** Photo grid: compress to ~1600 px and upload right after selection (report S3, incident S5) */
 export const PhotoUploader = ({
   machineId,
   photos,
@@ -93,7 +93,7 @@ export const PhotoUploader = ({
         signal: controller.signal,
         onProgress: (progress) => update(localId, { progress }),
       })
-      // Прев'ю вже є локально — не тягнемо щойно завантажене фото з сервера
+      // The preview is already local — do not download the just-uploaded photo from the server
       queryClient.setQueryData(['photo', photo.url], previewUrl)
       setPending((items) => items.filter((item) => item.localId !== localId))
       onUploaded(photo)
@@ -117,7 +117,7 @@ export const PhotoUploader = ({
 
   const handleFiles = (event: ChangeEvent<HTMLInputElement>) => {
     const files = [...(event.target.files ?? [])]
-    // Той самий файл можна вибрати знову
+    // Allow picking the same file again
     event.target.value = ''
     if (!files.length) return
 
@@ -151,7 +151,7 @@ export const PhotoUploader = ({
           />
         ))}
         {free > 0 && (
-          // Без capture: телефон сам запропонує камеру або галерею
+          // No capture attribute: the phone offers camera or gallery itself
           <label className={styles.add}>
             <input
               type="file"

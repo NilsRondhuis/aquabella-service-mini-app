@@ -15,7 +15,7 @@ import { MeterHistorySection } from './components/MeterHistorySection'
 import { MeterReadingCard } from './components/MeterReadingCard'
 import styles from './MetersPage.module.scss'
 
-/** S4 — лічильники. Вартість не рахуємо — це робить Google-таблиця */
+/** S4 — meters. Cost is not calculated here — the Google Sheet does that */
 export const MetersPage = () => {
   const { machineId = '' } = useParams()
   const machineQuery = useMachineQuery(machineId)
@@ -50,7 +50,7 @@ export const MetersPage = () => {
   }
 
   const currentMonth = getCurrentMonth()
-  // Нові першими: перше за поточний місяць — внесене, перше старше — попереднє
+  // Newest first: the first one for the current month is the entered one, the first older one is the previous
   const currentReading = savedReading ?? readings.find((reading) => reading.month === currentMonth)
   const previousReading = readings.find((reading) => reading.month < currentMonth)
 

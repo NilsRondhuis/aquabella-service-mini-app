@@ -5,7 +5,7 @@ import { getLinkedMachineTitle } from '../../../../lib/machine'
 import type { IncidentCellProps } from './IncidentCell.types'
 import styles from './IncidentCell.module.scss'
 
-/** Рядок A8: 🟡/🔴, автомат, хто й коли повідомив, перші рядки опису; для закритої — хто закрив */
+/** A8 row: 🟡/🔴, machine, who reported it and when, first lines of the description; for resolved ones — who resolved it */
 export const IncidentCell = ({ incident, onClick }: IncidentCellProps) => (
   <Cell
     before={<StatusDot status={incident.severity} />}

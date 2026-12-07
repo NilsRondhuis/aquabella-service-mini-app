@@ -10,7 +10,7 @@ const getServiceText = ({ selfService, servicePeriodDays }: MachineSectionProps[
   return servicePeriodDays ? `Раз на ${pluralDays(servicePeriodDays)}` : 'Не задано'
 }
 
-/** Паспорт автомата: телефони SIM (порожні не показуємо). Для адміна — ще дата наступного ТО */
+/** Machine passport: SIM phone numbers (empty ones hidden). Admins also see the next maintenance date */
 export const PassportSection = ({ machine }: MachineSectionProps) => {
   const { isAdmin } = useCurrentUser()
   const { launchedAt, config, nextServiceAt } = machine

@@ -1,6 +1,6 @@
 import type { NoticeVariant } from '../../components/UI/Notice/Notice.types'
 
-/** Результат дії над записом — показуємо зверху сторінки */
+/** Result of an action on an entry — shown at the top of the page */
 export interface DictionaryResult {
   variant: NoticeVariant
   text: string

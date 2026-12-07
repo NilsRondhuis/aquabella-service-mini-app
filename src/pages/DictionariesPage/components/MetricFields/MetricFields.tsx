@@ -7,7 +7,7 @@ import styles from './MetricFields.module.scss'
 
 const TYPE_OPTIONS = Object.entries(METRIC_TYPE_LABELS).map(([value, label]) => ({ value, label }))
 
-/** Поля показника — спільні для створення й редагування */
+/** Metric fields — shared by create and edit */
 export const MetricFields = ({ values, errors, isCreate, onChange }: MetricFieldsProps) => (
   <>
     <Input

@@ -11,15 +11,15 @@ import { StatsSection } from './components/StatsSection'
 import { TasksSection } from './components/TasksSection'
 import styles from './HomePage.module.scss'
 
-/** S1 — головна. Адмін бачить ще меню адміністрування */
+/** S1 — home. Admins also see the administration menu */
 export const HomePage = () => {
   const { user, isAdmin } = useCurrentUser()
   const isInitialScreen = useIsInitialScreen()
   const [searchParams] = useSearchParams()
-  // Кнопка бота «Відкрити список» — автомати першими
+  // Bot button "Open list" — machines first
   const machinesFirst = searchParams.get('section') === HOME_SECTIONS.MACHINES
 
-  // ?screen=machines: адміну — A1 (§4 ТЗ). Роль відома тільки тут, тому не в getInitialPath
+  // ?screen=machines: admins get A1 (spec §4). The role is only known here, so not in getInitialPath
   if (machinesFirst && isAdmin) {
     return <Navigate to={ROUTES.ADMIN_MACHINES} replace state={createLocationState({ entry: isInitialScreen })} />
   }

@@ -6,7 +6,7 @@ import { getMachineTitle } from '../../../../lib/machine'
 import type { MachineRowProps } from './MachineRow.types'
 import styles from './MachineRow.module.scss'
 
-/** Рядок A1: тап — картка, «⋯» — дії «Редагувати» / «Видалити» */
+/** A1 row: tap — card, "⋯" — "Edit" / "Delete" actions */
 export const MachineRow = ({ machine, isExpanded, isDeleting, onToggle, onOpen, onEdit, onDelete }: MachineRowProps) => (
   <div className={cn(styles.row, !machine.isActive && styles.inactive)}>
     <div className={styles.main}>

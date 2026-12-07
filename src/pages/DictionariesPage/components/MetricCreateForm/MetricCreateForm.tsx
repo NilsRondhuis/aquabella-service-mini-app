@@ -9,12 +9,12 @@ import { MetricFields } from '../MetricFields'
 import type { MetricCreateFormProps } from './MetricCreateForm.types'
 import styles from './MetricCreateForm.module.scss'
 
-/** Новий показник. Ключ підказуємо з назви, поки адмін не вписав свій */
+/** New metric. The key is suggested from the label until the admin types their own */
 export const MetricCreateForm = ({ initialValues, metrics, onCancel, onCreated }: MetricCreateFormProps) => {
   const [values, setValues] = useState(initialValues)
   const [errors, setErrors] = useState<DictionaryErrors>({})
   const [submitError, setSubmitError] = useState<string>()
-  // Ключ заготовки чи вписаний вручну не перезаписуємо
+  // Do not overwrite a preset key or one typed by hand
   const [isKeyTouched, setIsKeyTouched] = useState(Boolean(initialValues.key))
   const mutation = useCreateMetricMutation()
 

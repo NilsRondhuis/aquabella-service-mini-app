@@ -6,6 +6,6 @@ export interface DictionaryRowProps {
   isActive: boolean
   isExpanded: boolean
   onToggle: () => void
-  /** Редактор — під рядком, коли розгорнуто */
+  /** Editor below the row, when expanded */
   children: ReactNode
 }

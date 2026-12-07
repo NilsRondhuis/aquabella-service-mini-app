@@ -36,8 +36,8 @@ const scrollToFirstError = () =>
   )
 
 /**
- * S5 — повідомити про проблему з картки автомата (будь-яка роль).
- * Адміни отримують повідомлення в бот, статус автомата бекенд підвищує сам
+ * S5 — report a problem from the machine card (any role).
+ * Admins get a bot notification; the backend raises the machine status itself
  */
 export const IncidentFormPage = () => {
   const { machineId = '' } = useParams()
@@ -62,7 +62,7 @@ export const IncidentFormPage = () => {
     setValues((current) => ({ ...current, [field]: value }))
 
   const backToMachine = () => {
-    // Відкрито не з картки (першим екраном) — підміняємо на картку, інакше просто назад
+    // Not opened from the card (it is the first screen) — replace it with the card, otherwise just go back
     if (isInitialScreen) navigate(generatePath(ROUTES.MACHINE, { machineId }), { replace: true })
     else navigate(-1)
   }

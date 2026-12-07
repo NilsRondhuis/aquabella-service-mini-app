@@ -1,4 +1,4 @@
-// Скорочення для згенерованих схем (npm run api:gen). Нових типів тут не описувати
+// Shorthands for generated schemas (npm run api:gen). Do not declare new types here
 import type { components, operations } from './schema'
 
 type Schemas = components['schemas']

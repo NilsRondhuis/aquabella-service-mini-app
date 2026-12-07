@@ -1,7 +1,7 @@
 import type { CheckboxProps } from './Checkbox.types'
 import styles from './Checkbox.module.scss'
 
-/** Рядок-чекбокс на всю ширину — зручно тицяти пальцем */
+/** Full-width checkbox row — easy to tap with a finger */
 export const Checkbox = ({ label, description, checked, onChange }: CheckboxProps) => (
   <label className={styles.row}>
     <input

@@ -4,10 +4,10 @@ import type { ReportErrors, ReportFormValues } from '../../reportForm'
 export interface MetricsStepProps {
   metrics: MetricDefinition[]
   values: ReportFormValues['metrics']
-  /** machine.lastMetrics — попередні значення поруч із полями */
+  /** machine.lastMetrics — previous values next to the fields */
   previous: MetricValue[]
   errors: ReportErrors
-  /** Блок увімкнено — інакше показники не йдуть у звіт */
+  /** Block enabled — otherwise metrics are not included in the report */
   enabled: boolean
   onEnabledChange: (enabled: boolean) => void
   onChange: (key: string, value: string | boolean) => void

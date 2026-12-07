@@ -7,7 +7,7 @@ export const Input = ({ label, suffix, hint, warning, error, id, className, ...p
   const generatedId = useId()
   const inputId = id ?? generatedId
   const hintId = `${inputId}-hint`
-  // Пріоритет: помилка → попередження → підказка
+  // Priority: error → warning → hint
   const message = error || warning || hint
 
   return (

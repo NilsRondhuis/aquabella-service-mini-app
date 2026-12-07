@@ -7,11 +7,11 @@ import { formatMetricNorm, formatMetricValue, isMetricOutOfRange } from '../../.
 import type { MachineSectionProps } from '../../MachinePage.types'
 import styles from './MetricsSection.module.scss'
 
-/** Останні показники; назви, одиниці й норми — з довідника за key */
+/** Latest metrics; labels, units and ranges come from the dictionary by key */
 export const MetricsSection = ({ machine }: MachineSectionProps) => {
   const { metrics } = useDictionaryMaps()
 
-  // У порядку довідника; ключі, яких уже немає серед активних, — у кінці
+  // In dictionary order; keys no longer among the active ones go last
   const values = [...machine.lastMetrics].sort(
     (a, b) => (metrics.get(a.key)?.order ?? Infinity) - (metrics.get(b.key)?.order ?? Infinity),
   )
@@ -40,7 +40,7 @@ export const MetricsSection = ({ machine }: MachineSectionProps) => {
           )
         })
       ) : (
-        // Звіт міг бути без показників (напр. довідник показників порожній)
+        // A report may have no metrics (e.g. the metrics dictionary is empty)
         <Placeholder
           compact
           title={machine.lastService?.at ? 'В останньому звіті показників немає' : 'Звітів ще не було'}

@@ -9,7 +9,7 @@ import { haptic } from '../../lib/telegram'
 import type { NewWorkTypeProps } from './NewWorkType.types'
 import styles from './NewWorkType.module.scss'
 
-/** Додати роботу в довідник просто з форми задачі. Ключ генерується з назви */
+/** Add a work type to the dictionary right from the task form. The key is generated from the label */
 export const NewWorkType = ({ workTypes, onCreated }: NewWorkTypeProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const [label, setLabel] = useState('')

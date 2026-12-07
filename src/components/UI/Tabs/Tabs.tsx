@@ -2,7 +2,7 @@ import { cn } from '../../../lib/cn'
 import type { TabsProps } from './Tabs.types'
 import styles from './Tabs.module.scss'
 
-/** Вкладки з горизонтальною прокруткою — 4 вкладки не влазять у 360 px */
+/** Horizontally scrolling tabs — 4 tabs do not fit in 360 px */
 export const Tabs = <T extends string>({ items, value, onChange, label }: TabsProps<T>) => (
   <div className={styles.tabs} role="tablist" aria-label={label}>
     {items.map((item) => (

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-/** Викликає onReach, коли елемент-маркер у кінці списку з'являється на екрані */
+/** Calls onReach when the sentinel element at the end of the list becomes visible */
 export const useInfiniteScroll = <T extends Element>(onReach: () => void, enabled: boolean) => {
   const ref = useRef<T>(null)
 

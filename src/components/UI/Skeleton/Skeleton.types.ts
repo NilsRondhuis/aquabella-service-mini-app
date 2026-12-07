@@ -1,4 +1,4 @@
 export interface SkeletonProps {
-  /** Кількість рядків-заглушок */
+  /** Number of placeholder rows */
   rows?: number
 }

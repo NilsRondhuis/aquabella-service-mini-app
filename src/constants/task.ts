@@ -13,10 +13,10 @@ export const TASK_TYPE_LABELS: Record<Task['type'], string> = {
   followup: 'Повторне (доробити)',
 }
 
-/** Статуси, для яких дедлайн ще актуальний і доступні дії адміна */
+/** Statuses for which the deadline still matters and admin actions are available */
 export const ACTIVE_TASK_STATUSES: TaskStatus[] = ['open', 'claimed']
 
-/** Вкладки A6 у порядку показу; перші дві — з лічильниками /api/tasks/counts */
+/** A6 tabs in display order; the first two have counters from /api/tasks/counts */
 export const TASK_TABS = ['open', 'claimed', 'done', 'cancelled'] as const satisfies TaskStatus[]
 
 export const TASK_TAB_LABELS: Record<TaskStatus, string> = {
@@ -26,16 +26,16 @@ export const TASK_TAB_LABELS: Record<TaskStatus, string> = {
   cancelled: 'Скасовані',
 }
 
-/** Пошук у списку робіт A7 — коли робіт більше за це число */
+/** Show search in the A7 work list when there are more work types than this */
 export const WORK_SEARCH_FROM = 8
 
-/** Обмеження TaskCreate з openapi.yaml */
+/** TaskCreate limits from openapi.yaml */
 export const TASK_LIMITS = {
   NOTE_MAX_LENGTH: 1000,
   PRICE_MAX: 100_000,
 } as const
 
-/** Пункти рекомендацій попереднього сервісанта (machine.nextVisitPlan), які адмін може додати в задачу */
+/** Items from the previous servicer's recommendations (machine.nextVisitPlan) the admin can add to a task */
 export const ADVICE_KEYS = ['works', 'watchMetrics', 'materials', 'comment'] as const
 export type AdviceKey = (typeof ADVICE_KEYS)[number]
 

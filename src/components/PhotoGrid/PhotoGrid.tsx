@@ -21,7 +21,7 @@ const PhotoTile = ({ photo, expanded, onToggle }: { photo: Photo; expanded: bool
   )
 }
 
-/** Фото звіту (з авторизацією). Тап — на всю ширину */
+/** Report photos (with auth). Tap to view full width */
 export const PhotoGrid = ({ photos }: PhotoGridProps) => {
   const [expandedId, setExpandedId] = useState<string>()
 

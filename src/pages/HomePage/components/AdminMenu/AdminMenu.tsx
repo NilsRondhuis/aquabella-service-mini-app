@@ -6,7 +6,7 @@ import { Cell } from '../../../../components/UI/Cell'
 import { Section } from '../../../../components/UI/Section'
 import { ROUTES } from '../../../../constants/routes'
 
-/** Меню адміна на головній (§6 ТЗ) */
+/** Admin menu on the home screen (spec §6) */
 export const AdminMenu = () => {
   const navigate = useNavigate()
   const { data: counts } = useTaskCountsQuery()

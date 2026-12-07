@@ -1,6 +1,6 @@
 @use './reset';
 
-// Кольори — тільки з теми Telegram (--tg-theme-*, їх ставить SDK). Fallback — світла тема Telegram
+// Colors come only from the Telegram theme (--tg-theme-*, set by the SDK). Fallback — Telegram light theme
 :root {
   --color-bg: var(--tg-theme-bg-color, #ffffff);
   --color-bg-secondary: var(--tg-theme-secondary-bg-color, #f1f1f1);
@@ -16,7 +16,7 @@
   --color-button-text: var(--tg-theme-button-text-color, #ffffff);
   --color-destructive: var(--tg-theme-destructive-text-color, #d14e4e);
 
-  // Статуси автомата — смислові кольори, однакові в обох темах
+  // Machine status colors are semantic and identical in both themes
   --color-status-green: #31b545;
   --color-status-yellow: #f5a623;
   --color-status-red: #e53935;

@@ -15,7 +15,7 @@
   align-items: center;
   min-height: 48px;
   padding: 0 var(--space-3);
-  // Напівпрозорий — видно і в секції, і на фоні сторінки
+  // Semi-transparent — works both inside a section and on the page background
   background: color-mix(in srgb, var(--color-hint) 14%, transparent);
   border: 1.5px solid transparent;
   border-radius: var(--radius-s);
@@ -53,7 +53,7 @@
     display: none;
   }
 
-  // iOS Safari без appearance: none тримає власну ширину поля дати й розпирає рядок
+  // Without appearance: none, iOS Safari keeps its own date input width and stretches the row
   &[type='date'] {
     min-height: 1.35em;
     appearance: none;

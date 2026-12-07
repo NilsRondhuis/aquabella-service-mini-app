@@ -5,7 +5,7 @@ import { Skeleton } from '../../components/UI/Skeleton'
 import { SettingsForm } from './components/SettingsForm'
 import styles from './SettingsPage.module.scss'
 
-/** A5 — налаштування нагадувань і дедлайну задачі за замовчуванням (адмін) */
+/** A5 — reminder settings and default task deadline (admin) */
 export const SettingsPage = () => {
   const { data: settings, error, isPending, refetch } = useSettingsQuery()
 

@@ -1,8 +1,8 @@
 import type { Incident } from '../../api/types'
 
 export interface TaskFormProps {
-  /** Задачу створюють по проблемі (?incidentId=) */
+  /** The task is created for an incident (?incidentId=) */
   incident?: Incident
-  /** incidentId був, але проблему не отримали */
+  /** There was an incidentId, but the incident failed to load */
   incidentFailed: boolean
 }

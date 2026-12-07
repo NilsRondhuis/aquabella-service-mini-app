@@ -9,7 +9,7 @@ import styles from './ComponentsEditor.module.scss'
 
 const KIND_OPTIONS = Object.entries(COMPONENT_KIND_LABELS).map(([value, label]) => ({ value, label }))
 
-/** Динамічний список витратних матеріалів. Масив надсилається цілим */
+/** Dynamic list of consumables. The whole array is sent */
 export const ComponentsEditor = ({ components, errors, onChange }: ComponentsEditorProps) => {
   const update = (index: number, patch: Partial<ComponentValues>) =>
     onChange(components.map((component, i) => (i === index ? { ...component, ...patch } : component)))
@@ -19,7 +19,7 @@ export const ComponentsEditor = ({ components, errors, onChange }: ComponentsEdi
   return (
     <div className={styles.editor}>
       {components.map((component, index) => (
-        // Рядки без id; видалення зсуває індекси, але стан полів живе в props, а не в DOM
+        // Rows have no id; removal shifts indexes, but field state lives in props, not in the DOM
         <fieldset key={index} className={styles.row}>
           <legend className={styles.legend}>Компонент {index + 1}</legend>
           <Select

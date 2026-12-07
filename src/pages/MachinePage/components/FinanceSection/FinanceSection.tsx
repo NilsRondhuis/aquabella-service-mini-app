@@ -3,7 +3,7 @@ import { Section } from '../../../../components/UI/Section'
 import { formatNumber } from '../../../../lib/format'
 import type { MachineSectionProps } from '../../MachinePage.types'
 
-/** Фінанси — бекенд віддає їх тільки адміну */
+/** Finances — the backend returns them to admins only */
 export const FinanceSection = ({ machine: { finance } }: MachineSectionProps) => {
   if (!finance) return null
   const { rent, waterTariff, electricityTariff, note } = finance

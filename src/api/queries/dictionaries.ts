@@ -17,11 +17,11 @@ export const useDictionariesQuery = () =>
   useQuery({
     queryKey: dictionariesQueryKey,
     queryFn: ({ signal }) => unwrap(api.GET('/api/dictionaries', { signal })),
-    // Довідники змінює тільки адмін і рідко
+    // Dictionaries are changed only by the admin, and rarely
     staleTime: 5 * 60_000,
   })
 
-/** Довідники як мапи за key — для назв і одиниць у картці й звіті */
+/** Dictionaries as maps by key — for labels and units on the machine card and in reports */
 export const useDictionaryMaps = () => {
   const { data } = useDictionariesQuery()
 
@@ -34,35 +34,35 @@ export const useDictionaryMaps = () => {
   )
 }
 
-// Будь-яка зміна адмінського списку змінює й активні довідники форм
+// Any change to the admin list also changes the active form dictionaries
 const invalidateDictionaries = (queryClient: QueryClient, listKey: readonly string[]) =>
   Promise.all([
     queryClient.invalidateQueries({ queryKey: dictionariesQueryKey }),
     queryClient.invalidateQueries({ queryKey: listKey }),
   ])
 
-/** (admin) Усі роботи, включно з вимкненими */
+/** (admin) All work types, including disabled ones */
 export const useWorkTypesQuery = () =>
   useQuery({
     queryKey: workTypesQueryKey,
     queryFn: ({ signal }) => unwrap(api.GET('/api/work-types', { signal })),
   })
 
-/** (admin) Усі показники, включно з вимкненими */
+/** (admin) All metrics, including disabled ones */
 export const useMetricDefinitionsQuery = () =>
   useQuery({
     queryKey: metricDefinitionsQueryKey,
     queryFn: ({ signal }) => unwrap(api.GET('/api/metric-definitions', { signal })),
   })
 
-/** (admin) Нова робота в довіднику */
+/** (admin) New work type in the dictionary */
 export const useCreateWorkTypeMutation = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
     mutationFn: (body: WorkTypeCreate) => unwrap(api.POST('/api/work-types', { body })),
     onSuccess: (workType) => {
-      // Одразу в списку форми задачі, не чекаючи перезапиту
+      // Show it in the task form list right away, without waiting for a refetch
       queryClient.setQueryData<Dictionaries>(dictionariesQueryKey, (current) =>
         current ? { ...current, workTypes: [...current.workTypes, workType] } : current,
       )
@@ -81,7 +81,7 @@ export const useUpdateWorkTypeMutation = () => {
   })
 }
 
-/** Видалення: невикористану роботу бекенд видаляє, використану — лише вимикає (deleted: false) */
+/** Delete: an unused work type is deleted by the backend, a used one is only disabled (deleted: false) */
 export const useDeleteWorkTypeMutation = () => {
   const queryClient = useQueryClient()
 

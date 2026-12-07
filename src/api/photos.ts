@@ -2,7 +2,7 @@ import { ApiError } from './ApiError'
 import { API_BASE_URL, getAuthorizationHeader } from './client'
 import type { Photo } from './types'
 
-// Фото — поза openapi-fetch: потрібен прогрес відправлення (XHR) і байти з авторизацією
+// Photos bypass openapi-fetch: we need upload progress (XHR) and authorized byte downloads
 
 interface UploadOptions {
   /** 0–1 */
@@ -18,7 +18,7 @@ const parseJson = (text: string): unknown => {
   }
 }
 
-/** POST /api/photos (multipart: file + machineId) з прогресом */
+/** POST /api/photos (multipart: file + machineId) with progress */
 export const uploadPhoto = (file: Blob, machineId: string, { onProgress, signal }: UploadOptions = {}) =>
   new Promise<Photo>((resolve, reject) => {
     const xhr = new XMLHttpRequest()
@@ -45,8 +45,8 @@ export const uploadPhoto = (file: Blob, machineId: string, { onProgress, signal 
   })
 
 /**
- * GET /api/photos/{id} віддає байти тільки з Authorization — <img src> напряму не спрацює.
- * @param url — Photo.url з бекенду, напр. «/api/photos/<id>»
+ * GET /api/photos/{id} serves bytes only with Authorization — a plain <img src> will not work.
+ * @param url — Photo.url from the backend, e.g. "/api/photos/<id>"
  */
 export const fetchPhotoBlob = async (url: string, signal?: AbortSignal) => {
   const authorization = getAuthorizationHeader()

@@ -1,5 +1,5 @@
-/** Ключ чернетки звіту в localStorage (§5 ТЗ, S3): один звіт — одна задача */
+/** localStorage key for a report draft (spec §5, S3): one report per task */
 export const getReportDraftKey = (taskId: string) => `report:${taskId}`
 
-/** Версія формату чернетки: несумісну стару чернетку ігноруємо */
+/** Draft format version: an incompatible old draft is ignored */
 export const REPORT_DRAFT_VERSION = 1

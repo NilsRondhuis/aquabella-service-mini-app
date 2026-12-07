@@ -2,17 +2,17 @@ export const ROUTES = {
   HOME: '/',
   MACHINE: '/machines/:machineId',
   METERS: '/machines/:machineId/meters',
-  // S5 «Повідомити про проблему» — для всіх ролей, з картки автомата
+  // S5 "Report a problem" — all roles, from the machine card
   INCIDENT_NEW: '/machines/:machineId/incident',
-  // Задача — для всіх ролей: сервісант заповнює звіт, адмін ще й керує
+  // Task — all roles: the servicer fills in the report, the admin also manages it
   TASK: '/tasks/:taskId',
-  // A7 «Нова задача» — для всіх ролей: сервісант відкриває з картки автомата
+  // A7 "New task" — all roles: servicers open it from the machine card
   TASK_NEW: '/tasks/new',
-  // Звіт тільки по задачі (§5 ТЗ, S3)
+  // Reports only via a task (spec §5, S3)
   REPORT: '/tasks/:taskId/report',
-  // Перегляд надісланого звіту (історія автомата, виконана задача)
+  // View a submitted report (machine history, completed task)
   SERVICE_RECORD: '/service-records/:recordId',
-  // «Мої роботи» за місяць — для всіх ролей (адмін теж бере задачі)
+  // "My work" for a month — all roles (admins take tasks too)
   MY_STATS: '/stats',
   ADMIN_MACHINES: '/admin/machines',
   ADMIN_MACHINE_NEW: '/admin/machines/new',
@@ -21,7 +21,7 @@ export const ROUTES = {
   ADMIN_INCIDENTS: '/admin/incidents',
   ADMIN_INCIDENT: '/admin/incidents/:incidentId',
   ADMIN_USERS: '/admin/users',
-  // A3: вкладки в ?tab= (pending | active | blocked | stats); роботи одного виконавця за місяць
+  // A3: tabs in ?tab= (pending | active | blocked | stats); one servicer's work for a month
   ADMIN_USER_STATS: '/admin/users/:userId/stats',
   ADMIN_DICTIONARIES: '/admin/dictionaries',
   ADMIN_SETTINGS: '/admin/settings',

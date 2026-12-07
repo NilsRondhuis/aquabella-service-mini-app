@@ -9,7 +9,7 @@ import { MetricFields } from '../MetricFields'
 import { RowActions } from '../RowActions'
 import type { MetricEditorProps } from './MetricEditor.types'
 
-/** Редагування показника. Видалення немає — тільки вимкнення: ключ уже є в історії звітів */
+/** Edit a metric. No delete — only disable: the key is already in report history */
 export const MetricEditor = ({ metric, others, isFirst, isLast, isMoving, onMove, onResult }: MetricEditorProps) => {
   const [values, setValues] = useState(() => fromMetric(metric))
   const [errors, setErrors] = useState<DictionaryErrors>({})

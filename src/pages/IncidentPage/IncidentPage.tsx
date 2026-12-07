@@ -25,7 +25,7 @@ interface ActionResult {
   text: string
 }
 
-/** A8 — деталі проблеми: опис, фото; для відкритої — створити задачу або закрити без задачі */
+/** A8 — incident details: description, photos; for an open one — create a task or resolve without a task */
 export const IncidentPage = () => {
   const { incidentId = '' } = useParams()
   const navigate = useNavigate()
@@ -47,7 +47,7 @@ export const IncidentPage = () => {
 
   const machineId = incident.machine.id
   const isOpen = incident.status === 'open'
-  // Фото без id/url (не мало б траплятися) не показуємо
+  // Photos without id/url (should not happen) are not shown
   const photos = incident.photos.filter((photo): photo is Photo => Boolean(photo.id && photo.url))
 
   const handleResolve = async () => {
@@ -64,7 +64,7 @@ export const IncidentPage = () => {
       haptic.success()
       setResult({ variant: 'success', text: 'Проблему закрито' })
     } catch (resolveError) {
-      // 409: уже закрили (інший адмін або звіт) — дані перезавантажено в onSettled
+      // 409: already resolved (another admin or a report) — data is refetched in onSettled
       if (isApiError(resolveError, 409)) {
         haptic.warning()
         setResult({ variant: 'warning', text: 'Проблему вже закрито — показуємо актуальні дані' })

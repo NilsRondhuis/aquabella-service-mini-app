@@ -3,20 +3,20 @@ import { TASK_LIMITS, type AdviceKey } from '../../constants/task'
 import { formatNumber, getToday, parseDecimal } from '../../lib/format'
 
 /**
- * Стан форми A7. null у dueDate — адмін ще не чіпав поле, діє «сьогодні + defaultDueDays»
+ * A7 form state. null in dueDate — the admin has not touched the field yet, "today + defaultDueDays" applies
  */
 export interface TaskFormValues {
   machineId: string | null
   type: Task['type'] | null
   note: string
   works: string[]
-  /** Які рекомендації попереднього сервісанта додати в оповіщення про задачу */
+  /** Which of the previous servicer's recommendations to include in the task post */
   advice: AdviceKey[]
   dueDate: string | null
   price: string
 }
 
-/** Значення з урахуванням підстановок за замовчуванням */
+/** Values with defaults applied */
 export interface ResolvedTaskForm extends Omit<TaskFormValues, 'dueDate'> {
   dueDate: string
 }
@@ -25,11 +25,11 @@ export type TaskFormErrors = Partial<Record<keyof TaskFormValues, string>>
 
 const TASK_TYPES = ['planned', 'incident', 'followup'] as const satisfies Task['type'][]
 
-/** ?type= з посилання бота; невідоме значення ігноруємо */
+/** ?type= from a bot link; unknown values are ignored */
 export const parseTaskType = (value: string | null): Task['type'] | null =>
   TASK_TYPES.find((type) => type === value) ?? null
 
-/** note — опис проблеми, якщо задачу створюють по ній (?incidentId=) */
+/** note — the incident description when the task is created for one (?incidentId=) */
 export const createEmptyTaskForm = (
   machineId: string | null,
   type: Task['type'] | null,
@@ -67,12 +67,12 @@ export const validateTaskForm = (values: ResolvedTaskForm): TaskFormErrors => {
 }
 
 /**
- * Відмічені поради попереднього сервісанта — знімком із nextVisitPlan.
- * Нічого не відмічено (чи відмічене порожнє) — поле не надсилаємо
+ * Checked advice from the previous servicer — a snapshot of nextVisitPlan.
+ * Nothing checked (or the checked items are empty) — the field is omitted
  */
 const toPreviousAdvice = (advice: AdviceKey[], plan: MachineDetails['nextVisitPlan']): TaskCreate['previousAdvice'] => {
   const selected = new Set(advice)
-  // works не передаємо: поради щодо робіт адмін переносить у список робіт задачі
+  // works is not sent: the admin moves work advice into the task's work list
   const result: NonNullable<TaskCreate['previousAdvice']> = {
     ...(selected.has('watchMetrics') && plan.watchMetrics?.length && { watchMetrics: plan.watchMetrics }),
     ...(selected.has('materials') && plan.materials?.trim() && { materials: plan.materials.trim() }),
@@ -81,7 +81,7 @@ const toPreviousAdvice = (advice: AdviceKey[], plan: MachineDetails['nextVisitPl
   return Object.keys(result).length ? result : undefined
 }
 
-/** Тіло POST /api/tasks. Викликати після успішної валідації */
+/** POST /api/tasks body. Call after successful validation */
 export const toTaskCreateBody = (values: ResolvedTaskForm, plan: MachineDetails['nextVisitPlan']): TaskCreate => ({
   machineId: values.machineId ?? '',
   type: values.type ?? 'planned',

@@ -11,8 +11,8 @@ import styles from './MetricsStep.module.scss'
 const TITLE = 'Важливі показники'
 
 /**
- * Показники міряють не на кожному виїзді, тому блок вмикається перемикачем.
- * Поле на кожен активний показник у порядку order, усі необов'язкові
+ * Metrics are not measured on every visit, so the block is enabled with a switch.
+ * One field per active metric in order, all optional
  */
 export const MetricsStep = ({
   metrics,
@@ -26,7 +26,7 @@ export const MetricsStep = ({
   const previousByKey = new Map(previous.map(({ key, value }) => [key, value]))
   const sorted = [...metrics].sort((a, b) => a.order - b.order)
 
-  // Порожній довідник — показуємо, щоб було видно, що показників ще немає
+  // Empty dictionary — show it, so it is clear there are no metrics yet
   if (!sorted.length) {
     return (
       <Section header={TITLE}>
@@ -65,7 +65,7 @@ export const MetricsStep = ({
           const text = typeof value === 'string' ? value : ''
           const number = metric.type === 'number' ? parseDecimal(text) : null
           const norm = formatMetricNorm(metric)
-          // Поза нормою — жовте попередження, не блокує (§5 ТЗ)
+          // Out of range — yellow warning, non-blocking (spec §5)
           const warning =
             number !== null && isMetricOutOfRange(number, metric) ? `⚠️ Поза нормою (${norm})` : undefined
 

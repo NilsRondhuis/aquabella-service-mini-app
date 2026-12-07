@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 
 export interface ToggleSectionProps {
-  /** Назва блоку — вона ж підпис перемикача */
+  /** Block title — also the switch label */
   title: string
-  /** Підказка під назвою, напр. скільки вже вибрано */
+  /** Hint under the title, e.g. how many are already selected */
   description?: string
   checked: boolean
   onChange: (checked: boolean) => void
-  /** Під карткою — тільки коли блок увімкнено */
+  /** Below the card — only when the block is enabled */
   footer?: ReactNode
   children: ReactNode
 }

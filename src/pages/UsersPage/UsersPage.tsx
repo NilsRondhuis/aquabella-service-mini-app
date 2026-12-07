@@ -10,21 +10,21 @@ import { UsersList } from './components/UsersList'
 import styles from './UsersPage.module.scss'
 
 /**
- * A3 — сервісанти: заявки, активні, заблоковані й «Роботи за місяць».
- * Без ?tab= відкривається на заявках, якщо вони є, інакше на активних (§4 ТЗ)
+ * A3 — servicers: requests, active, blocked and "Monthly work".
+ * Without ?tab= opens on requests if there are any, otherwise on active users (spec §4)
  */
 export const UsersPage = () => {
   const [searchParams, setSearchParams] = useReplaceSearchParams()
   const tabParam = USER_TABS.find((value) => value === searchParams.get('tab'))
   const pending = useUsersQuery('pending')
 
-  // Помилка заявок — не блокуємо екран, відкриваємо активних
+  // Requests failed to load — do not block the screen, open active users
   const autoTab: UserTab | undefined = pending.isError
     ? 'active'
     : pending.data && (pending.data.length ? 'pending' : 'active')
   const tab = tabParam ?? autoTab
 
-  // Автовибір фіксуємо в адресі: після останньої підтвердженої заявки вкладка не перескочить
+  // Persist the auto-selected tab in the URL: after the last request is approved the tab will not jump
   useEffect(() => {
     if (!tabParam && autoTab) setSearchParams({ tab: autoTab })
   }, [tabParam, autoTab, setSearchParams])
@@ -36,7 +36,7 @@ export const UsersPage = () => {
       <Tabs
         label="Сервісанти"
         value={tab ?? 'pending'}
-        // replace: перемикання вкладок не додає кроків для BackButton
+        // replace: switching tabs does not add BackButton steps
         onChange={(next) => setSearchParams({ tab: next })}
         items={USER_TABS.map((value) => ({
           value,

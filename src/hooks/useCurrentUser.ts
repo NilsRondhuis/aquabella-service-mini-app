@@ -4,7 +4,7 @@ import { ROLES } from '../constants/roles'
 
 export const CurrentUserContext = createContext<User | null>(null)
 
-/** Поточний користувач. Доступний усередині AuthGate — там він уже завантажений */
+/** Current user. Available inside AuthGate, where it is already loaded */
 export const useCurrentUser = () => {
   const user = useContext(CurrentUserContext)
   if (!user) throw new Error('useCurrentUser must be used inside AuthGate')

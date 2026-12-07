@@ -23,7 +23,7 @@ const EMPTY_TEXT: Record<TaskTab, string> = {
   cancelled: 'Скасованих задач немає',
 }
 
-/** A6 — задачі (адмін). Вкладка — у ?status=, щоб BackButton з деталей повертав на неї */
+/** A6 — tasks (admin). The tab lives in ?status= so BackButton from details returns to it */
 export const TasksPage = () => {
   const navigate = useNavigate()
   const { state } = useLocation()
@@ -62,7 +62,7 @@ export const TasksPage = () => {
       <Tabs
         label="Статус задач"
         value={tab}
-        // replace: перемикання вкладок не додає кроків для BackButton
+        // replace: switching tabs does not add BackButton steps
         onChange={(status) => setSearchParams({ status })}
         items={TASK_TABS.map((value) => ({
           value,

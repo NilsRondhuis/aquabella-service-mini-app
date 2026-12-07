@@ -4,7 +4,7 @@ import type { SettingsUpdate } from '../types'
 
 export const settingsQueryKey = ['settings'] as const
 
-/** Налаштування (читають усі — форма задачі бере defaultDueDays; змінює тільки адмін) */
+/** Settings (readable by everyone — the task form uses defaultDueDays; only the admin can change them) */
 export const useSettingsQuery = () =>
   useQuery({
     queryKey: settingsQueryKey,
@@ -12,7 +12,7 @@ export const useSettingsQuery = () =>
     staleTime: 5 * 60_000,
   })
 
-/** (admin) A5: тільки змінені поля */
+/** (admin) A5: changed fields only */
 export const useUpdateSettingsMutation = () => {
   const queryClient = useQueryClient()
 

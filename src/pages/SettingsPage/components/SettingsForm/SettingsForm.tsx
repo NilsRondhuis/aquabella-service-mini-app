@@ -17,7 +17,7 @@ import {
 import type { SettingsFormProps } from './SettingsForm.types'
 import styles from './SettingsForm.module.scss'
 
-/** Поля A5. Після збереження кеш налаштувань оновлюється — форма знову «без змін» */
+/** A5 fields. After saving, the settings cache updates — the form is "unchanged" again */
 export const SettingsForm = ({ settings }: SettingsFormProps) => {
   const mutation = useUpdateSettingsMutation()
   const [values, setValues] = useState<SettingsFormValues>(() => fromSettings(settings))

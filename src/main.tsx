@@ -8,7 +8,7 @@ const safeInitTelegram = async () => {
   try {
     return await initTelegram()
   } catch (error) {
-    // Зламані параметри запуску — показуємо «Відкрийте через бота» замість білого екрана
+    // Broken launch params — show "Open via the bot" instead of a blank screen
     console.error('Telegram SDK init failed', error)
     return false
   }

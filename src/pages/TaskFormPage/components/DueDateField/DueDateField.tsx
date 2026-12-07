@@ -4,13 +4,13 @@ import { addDays, getToday, pluralDays } from '../../../../lib/format'
 import type { DueDateFieldProps } from './DueDateField.types'
 import styles from './DueDateField.module.scss'
 
-/** Дедлайн: пресети «Сьогодні» / «Завтра» / «Через N дн.» + вибір дати. Задача дійсна до 23:59 за Києвом */
+/** Deadline: "Today" / "Tomorrow" / "In N days" presets + date picker. The task is valid until 23:59 Kyiv time */
 export const DueDateField = ({ value, defaultDueDays, error, onChange }: DueDateFieldProps) => {
   const today = getToday()
   const presets = [
     { value: today, label: 'Сьогодні' },
     { value: addDays(today, 1), label: 'Завтра' },
-    // Якщо N = 0 чи 1, пресет збігся б із наявним
+    // If N is 0 or 1, the preset would duplicate an existing one
     ...(defaultDueDays && defaultDueDays > 1
       ? [{ value: addDays(today, defaultDueDays), label: `Через ${pluralDays(defaultDueDays)}` }]
       : []),

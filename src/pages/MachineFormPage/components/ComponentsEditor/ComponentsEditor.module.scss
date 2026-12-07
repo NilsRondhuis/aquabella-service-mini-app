@@ -21,8 +21,8 @@
   font-size: var(--font-size-s);
 }
 
-// Дата й період — у рядок тільки там, де дата влазить повністю; інакше одне під одним.
-// minmax(0, …): колонка може бути вужчою за природну ширину поля дати
+// Date and period share a row only where the date fits fully; otherwise they stack.
+// minmax(0, …): the column may be narrower than the date input's natural width
 .pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -34,7 +34,7 @@
   }
 }
 
-// Показники нової мембрани — тільки для kind: membrane
+// New-membrane readings — only for kind: membrane
 .baseline {
   display: flex;
   flex-direction: column;

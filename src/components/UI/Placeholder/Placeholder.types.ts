@@ -5,8 +5,8 @@ export interface PlaceholderProps {
   title: string
   description?: ReactNode
   action?: ReactNode
-  /** На весь екран — для станів застосунку (авторизація, фатальні помилки) */
+  /** Full screen — for app states (auth, fatal errors) */
   fullScreen?: boolean
-  /** Дрібніший — для порожнього стану всередині Section */
+  /** Smaller — for an empty state inside a Section */
   compact?: boolean
 }

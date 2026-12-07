@@ -5,7 +5,7 @@ import { Section } from '../../../../components/UI/Section'
 import { ROUTES } from '../../../../constants/routes'
 import { formatMonthTitle, formatNumber, getCurrentMonth } from '../../../../lib/format'
 
-/** S1 «Мої роботи» — підсумок поточного місяця; тап → список робіт з перемикачем місяця */
+/** S1 "My work" — current month summary; tap → work list with a month switcher */
 export const StatsSection = () => {
   const navigate = useNavigate()
   const month = getCurrentMonth()

@@ -12,9 +12,9 @@ export default defineConfig(({ mode }) => {
       babel({ presets: [reactCompilerPreset()] }),
     ],
     server: {
-      // Для тунелю (ngrok / cloudflared) до dev-сервера
+      // For a tunnel (ngrok / cloudflared) to the dev server
       allowedHosts: true,
-      // У dev фронт ходить на /api відносно себе — без CORS і з тим самим тунелем
+      // In dev the frontend calls /api relative to itself — no CORS, and it works through the same tunnel
       proxy: {
         '/api': env.VITE_PROXY_TARGET || 'http://localhost:3000',
       },

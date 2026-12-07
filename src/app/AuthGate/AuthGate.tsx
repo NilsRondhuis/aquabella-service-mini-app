@@ -16,7 +16,7 @@ const OpenViaBot = () => (
   />
 )
 
-/** Пускає далі тільки підтвердженого користувача (§3 ТЗ) */
+/** Lets through only approved users (spec §3) */
 export const AuthGate = ({ isTelegram, children }: AuthGateProps) => {
   const { data: user, error, isPending, refetch } = useMeQuery({ enabled: isTelegram })
 

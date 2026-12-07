@@ -2,10 +2,10 @@ import type { InputHTMLAttributes, ReactNode } from 'react'
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   label?: string
-  /** Одиниця праворуч у полі: «кВт·год», «м³» */
+  /** Unit on the right side of the field: "kWh", "m³" */
   suffix?: string
   hint?: ReactNode
-  /** Жовте попередження, не блокує (напр. значення поза нормою) */
+  /** Yellow warning, non-blocking (e.g. value out of range) */
   warning?: string
   error?: string
 }

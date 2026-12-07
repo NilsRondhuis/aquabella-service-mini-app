@@ -2,14 +2,14 @@ import type { Machine, MachineComponent, MetricDefinition, MetricValue } from '.
 import { daysSince, formatNumber, pluralDays } from './format'
 import { MEMBRANE_METRIC_KEYS, MEMBRANE_WARNING_RATIO } from '../constants/machine'
 
-/** «№3 · Космос» */
+/** "№3 · Космос" */
 export const getMachineTitle = ({ number, name }: Pick<Machine, 'number' | 'name'>) => `№${number} · ${name}`
 
-/** Автомат зі зв'язаних даних (статистика, проблема): видалений бекенд віддає неповним */
+/** Machine from related data (stats, incident): the backend returns a deleted one incomplete */
 export const getLinkedMachineTitle = ({ number, name }: { number?: number; name?: string }) =>
   number === undefined ? (name ?? 'Автомат видалено') : getMachineTitle({ number, name: name ?? '' })
 
-/** Стан заміни компонента: «заміна через N дн.» / «прострочено». null — немає дати або періоду */
+/** Component replacement state: "replace in N days" / "overdue". null — no date or period */
 export const getComponentReplacement = ({ installedAt, replaceEveryDays }: MachineComponent) => {
   if (!installedAt || !replaceEveryDays) return null
 
@@ -23,7 +23,7 @@ export const getComponentReplacement = ({ installedAt, replaceEveryDays }: Machi
   }
 }
 
-/** Значення поза нормою min/max з довідника */
+/** Value outside the dictionary's min/max range */
 export const isMetricOutOfRange = (value: MetricValue['value'], definition: MetricDefinition | undefined) => {
   if (typeof value !== 'number' || !definition) return false
   const { min, max } = definition
@@ -36,7 +36,7 @@ export const formatMetricValue = (value: MetricValue['value'], unit?: string) =>
   return value
 }
 
-/** Норма для підказки: «0,6–1,2 л/хв», «≥ 2 бар» */
+/** Normal range for the hint: "0,6–1,2 л/хв", "≥ 2 бар" */
 export const formatMetricNorm = ({ min, max, unit }: MetricDefinition) => {
   const suffix = unit ? ` ${unit}` : ''
   if (min !== undefined && max !== undefined) return `${formatNumber(min)}–${formatNumber(max)}${suffix}`
@@ -50,15 +50,15 @@ const getNumericMetric = (metrics: MetricValue[], key: string) => {
   return typeof value === 'number' ? value : null
 }
 
-/** «−30%» / «+88%»: зміна відносно нової мембрани */
+/** "−30%" / "+88%": change relative to the new membrane */
 const formatChange = (current: number, baseline: number) => {
   const percent = Math.round(((current - baseline) / baseline) * 100)
   return `${percent > 0 ? '+' : percent < 0 ? '−' : '±'}${Math.abs(percent)}%`
 }
 
 /**
- * Стан мембрани: останні показники звіту проти показників нової мембрани (baseline).
- * «1,4 л/хв (нова 2, −30%) · TDS пермеату 15 ppm (нова 8, +88%)». null — немає жодного показника
+ * Membrane condition: latest report readings vs. new-membrane readings (baseline).
+ * "1,4 л/хв (нова 2, −30%) · TDS пермеату 15 ppm (нова 8, +88%)". null — no readings at all
  */
 export const getMembraneState = ({ baseline }: MachineComponent, lastMetrics: MetricValue[]) => {
   const performance = getNumericMetric(lastMetrics, MEMBRANE_METRIC_KEYS.performance)
@@ -68,7 +68,7 @@ export const getMembraneState = ({ baseline }: MachineComponent, lastMetrics: Me
 
   if (performance !== null) {
     const base = baseline?.performance
-    // Порівнюємо лише з додатним baseline — від нуля відсоток не порахувати
+    // Compare only against a positive baseline — a percentage from zero is undefined
     if (base) {
       parts.push(`${formatNumber(performance)} л/хв (нова ${formatNumber(base)}, ${formatChange(performance, base)})`)
       isWarning ||= (base - performance) / base > MEMBRANE_WARNING_RATIO
@@ -87,7 +87,7 @@ export const getMembraneState = ({ baseline }: MachineComponent, lastMetrics: Me
     }
   }
 
-  // Звіту з показниками ще не було — показуємо хоча б показники нової мембрани
+  // No report with readings yet — show at least the new-membrane values
   if (!parts.length && (baseline?.performance || baseline?.tds)) {
     const base = [
       baseline.performance && `${formatNumber(baseline.performance)} л/хв`,

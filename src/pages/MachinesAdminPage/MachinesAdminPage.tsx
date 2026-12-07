@@ -25,7 +25,7 @@ interface ActionResult {
   text: string
 }
 
-/** A1 — автомати (адмін): пошук, вимкнені, дії в рядку */
+/** A1 — machines (admin): search, disabled ones, row actions */
 export const MachinesAdminPage = () => {
   const navigate = useNavigate()
   const { state } = useLocation()

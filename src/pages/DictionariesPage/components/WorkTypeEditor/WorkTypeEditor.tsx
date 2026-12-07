@@ -9,7 +9,7 @@ import { validateLabel } from '../../dictionaryForm'
 import { RowActions } from '../RowActions'
 import type { WorkTypeEditorProps } from './WorkTypeEditor.types'
 
-/** Редагування роботи: назва, порядок, вимкнення, видалення. key незмінний */
+/** Edit a work type: label, order, disable, delete. key is immutable */
 export const WorkTypeEditor = ({
   workType,
   otherLabels,
@@ -72,7 +72,7 @@ export const WorkTypeEditor = ({
 
     try {
       const { deleted } = await remove.mutateAsync(workType.id)
-      // Використану роботу бекенд не видаляє, а вимикає — історія зберігає назву
+      // The backend does not delete a used work type, it disables it — history keeps the label
       report(
         deleted
           ? { variant: 'success', text: `🗑 «${workType.label}» видалено` }

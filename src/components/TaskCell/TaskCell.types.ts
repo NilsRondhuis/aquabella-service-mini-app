@@ -3,8 +3,8 @@ import type { Task } from '../../api/types'
 export interface TaskCellProps {
   task: Task
   onClick: () => void
-  /** Для адміна у вкладці «В роботі» — хто виконує */
+  /** For the admin in the "In progress" tab — who is doing it */
   showAssignee?: boolean
-  /** Статус праворуч — у списку однієї вкладки він зайвий */
+  /** Status on the right — redundant in a single-tab list */
   showStatus?: boolean
 }

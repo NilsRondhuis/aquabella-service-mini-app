@@ -9,7 +9,7 @@ import { getAdviceItems } from '../../../../lib/task'
 import type { TaskPreviewProps } from './TaskPreview.types'
 import styles from './TaskPreview.module.scss'
 
-/** Як задача виглядатиме в групі сервісантів (§6 ТЗ, A7) */
+/** How the task will look in the servicers' group (spec §6, A7) */
 export const TaskPreview = ({ values, machine }: TaskPreviewProps) => {
   const { metrics, workTypes } = useDictionaryMaps()
   const { user } = useCurrentUser()
@@ -45,7 +45,7 @@ export const TaskPreview = ({ values, machine }: TaskPreviewProps) => {
           {advice.map((item) => `${ADVICE_LABELS[item.key]}: ${item.text}`).join('\n')}
         </InfoRow>
       )}
-      {/* У групі внизу пропозиції — «Створив: …» */}
+      {/* In the group, "Created by: …" is at the bottom of the post */}
       {user.name && <InfoRow label="Створив">{user.name}</InfoRow>}
     </Section>
   )

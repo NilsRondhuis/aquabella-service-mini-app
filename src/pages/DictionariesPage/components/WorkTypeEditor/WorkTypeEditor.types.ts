@@ -3,7 +3,7 @@ import type { DictionaryResult } from '../../DictionariesPage.types'
 
 export interface WorkTypeEditorProps {
   workType: WorkType
-  /** Назви решти робіт — щоб не створити дубль */
+  /** Labels of the other work types — to avoid a duplicate */
   otherLabels: string[]
   isFirst: boolean
   isLast: boolean

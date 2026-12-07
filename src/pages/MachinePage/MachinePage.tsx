@@ -23,14 +23,14 @@ import { VisitPlanSection } from './components/VisitPlanSection'
 import styles from './MachinePage.module.scss'
 
 /**
- * S2 — картка автомата. Звіту тут немає: він заповнюється тільки із задачі (§5 ТЗ).
- * Усім — «Створити задачу» (публікується в групі); адміну ще «Редагувати» (там же QR-код) і поповнення SIM
+ * S2 — machine card. No report here: reports are filled in only from a task (spec §5).
+ * Everyone gets "Create task" (published to the group); admins also get "Edit" (with the QR code) and SIM top-ups
  */
 export const MachinePage = () => {
   const { machineId = '' } = useParams()
   const navigate = useNavigate()
   const { isAdmin } = useCurrentUser()
-  // «Автомат створено» після A2
+  // "Machine created" after A2
   const notice = getNotice(useLocation().state)
   const { data: machine, error, isPending, refetch } = useMachineQuery(machineId)
 

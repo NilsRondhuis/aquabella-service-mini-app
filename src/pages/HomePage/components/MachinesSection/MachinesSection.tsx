@@ -16,7 +16,7 @@ import { cn } from '../../../../lib/cn'
 import { getMachineTitle } from '../../../../lib/machine'
 import styles from './MachinesSection.module.scss'
 
-/** S1 «Автомати» — пошук і нескінченна прокрутка */
+/** S1 "Machines" — search and infinite scroll */
 export const MachinesSection = () => {
   const navigate = useNavigate()
   const [search, setSearch] = useState('')

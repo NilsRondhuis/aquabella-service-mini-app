@@ -3,11 +3,11 @@ import { API_BASE_URL, getAuthorizationHeader } from './client'
 
 export interface MachineQr {
   blob: Blob
-  /** Посилання, зашите в QR (заголовок X-Deep-Link). Може бути недоступне без Access-Control-Expose-Headers */
+  /** The link encoded in the QR code (X-Deep-Link header). May be unavailable without Access-Control-Expose-Headers */
   deepLink: string | null
 }
 
-/** GET /api/machines/{id}/qr — PNG з авторизацією, тому не <img src>, а fetch */
+/** GET /api/machines/{id}/qr — a PNG behind auth, so it is fetched rather than used as <img src> */
 export const fetchMachineQr = async (id: string, signal?: AbortSignal): Promise<MachineQr> => {
   const authorization = getAuthorizationHeader()
   let response: Response

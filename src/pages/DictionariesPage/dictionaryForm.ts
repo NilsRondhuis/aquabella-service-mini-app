@@ -2,11 +2,11 @@ import type { MetricDefinition, MetricDefinitionCreate, MetricDefinitionUpdate, 
 import { DICTIONARY_KEY_PATTERN, DICTIONARY_LIMITS, type MetricPreset } from '../../constants/dictionaries'
 import { parseDecimal, toDecimalInput } from '../../lib/format'
 
-// Стан форм A4 — рядки, як їх вводить адмін
+// A4 form state — strings, as the admin types them
 
 export interface MetricFormValues {
   label: string
-  /** Тільки при створенні — далі незмінний */
+  /** Create only — immutable afterwards */
   key: string
   unit: string
   type: MetricType
@@ -62,7 +62,7 @@ export const validateMetricForm = (
 
   if (values.unit.trim().length > DICTIONARY_LIMITS.UNIT) errors.unit = `До ${DICTIONARY_LIMITS.UNIT} символів`
 
-  // Норма має сенс лише для чисел
+  // A normal range only makes sense for numbers
   if (values.type === 'number') {
     const min = values.min.trim() ? parseDecimal(values.min) : null
     const max = values.max.trim() ? parseDecimal(values.max) : null
@@ -74,7 +74,7 @@ export const validateMetricForm = (
   return Object.fromEntries(Object.entries(errors).filter(([, message]) => message))
 }
 
-/** Порожня норма → null (очистити); для не-чисел норму завжди прибираємо */
+/** Empty range → null (clear it); for non-numeric metrics the range is always removed */
 const toNorm = (values: MetricFormValues, field: 'min' | 'max') =>
   values.type === 'number' && values[field].trim() ? parseDecimal(values[field]) : null
 
@@ -88,7 +88,7 @@ export const toMetricCreateBody = (values: MetricFormValues, order: number): Met
   order,
 })
 
-/** PATCH тільки змінених полів. null — змін немає */
+/** PATCH with changed fields only. null — no changes */
 export const toMetricUpdateBody = (
   metric: MetricDefinition,
   values: MetricFormValues,
@@ -119,13 +119,13 @@ interface Ordered {
   order: number
 }
 
-/** У порядку order, однакові — за назвою */
+/** Sorted by order, ties by label */
 export const sortByOrder = <T extends Ordered>(items: T[]) =>
   [...items].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, 'uk'))
 
 /**
- * Зсунути запис на одну позицію вгору (-1) чи вниз (+1).
- * Повертає зміни order для всіх, чия позиція змінилась — заодно вирівнює дублікати й пропуски
+ * Move an entry one position up (-1) or down (+1).
+ * Returns order changes for everyone whose position changed — also fixes duplicates and gaps
  */
 export const getReorderPatches = <T extends Ordered>(items: T[], id: string, direction: -1 | 1) => {
   const sorted = sortByOrder(items)

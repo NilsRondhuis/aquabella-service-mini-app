@@ -23,7 +23,7 @@
   background: var(--color-status-red);
 }
 
-// «Не перевірявся» — порожнє кільце, щоб відрізнялось не лише кольором
+// "Not checked" is an empty ring, so it differs by more than color
 .none {
   border: 2px solid var(--color-status-none);
 }

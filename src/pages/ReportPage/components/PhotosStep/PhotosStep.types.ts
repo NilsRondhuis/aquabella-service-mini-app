@@ -1,9 +1,9 @@
 import type { PhotoUploaderProps } from '../../../../components/PhotoUploader/PhotoUploader.types'
 
 export interface PhotosStepProps extends Omit<PhotoUploaderProps, 'limit'> {
-  /** Для 🟡/🔴 — підказка «додайте фото проблеми» */
+  /** For 🟡/🔴 — hint "add photos of the problem" */
   suggestPhotos: boolean
-  /** Вимкнено — фото не йдуть у звіт (завантажені лишаються, якщо увімкнути знову) */
+  /** Off — photos are not included in the report (uploaded ones stay if it is turned back on) */
   enabled: boolean
   onEnabledChange: (enabled: boolean) => void
 }

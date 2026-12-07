@@ -7,14 +7,14 @@ export const incidentsQueryKey = ['incidents'] as const
 
 const incidentQueryKey = (id: string) => [...incidentsQueryKey, 'item', id] as const
 
-/** (admin) A8: проблеми за статусом, нові першими */
+/** (admin) A8: incidents by status, newest first */
 export const useIncidentsQuery = (status: IncidentStatus) =>
   useQuery({
     queryKey: [...incidentsQueryKey, 'list', status],
     queryFn: ({ signal }) => unwrap(api.GET('/api/incidents', { params: { query: { status } }, signal })),
   })
 
-/** Адмін або той, хто повідомив. Без id — запит не робимо (форма задачі без ?incidentId=) */
+/** Admin or the reporter. Without an id no request is made (task form without ?incidentId=) */
 export const useIncidentQuery = (id: string | null) =>
   useQuery({
     queryKey: incidentQueryKey(id ?? ''),
@@ -22,7 +22,7 @@ export const useIncidentQuery = (id: string | null) =>
     enabled: Boolean(id),
   })
 
-/** S5: статус автомата бекенд підвищує сам — перезавантажуємо картку й списки автоматів */
+/** S5: the backend raises the machine status itself — refetch the machine card and machine lists */
 export const useCreateIncidentMutation = () => {
   const queryClient = useQueryClient()
 
@@ -36,7 +36,7 @@ export const useCreateIncidentMutation = () => {
   })
 }
 
-/** (admin) Закрити без задачі. 409 — уже закрита (адміном або звітом): перезавантажуємо */
+/** (admin) Resolve without a task. 409 means it is already resolved (by the admin or a report): refetch */
 export const useResolveIncidentMutation = (id: string) => {
   const queryClient = useQueryClient()
 

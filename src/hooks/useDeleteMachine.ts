@@ -6,8 +6,8 @@ import { confirmPopup, haptic } from '../lib/telegram'
 type DeleteResult = { ok: true; text: string } | { ok: false; text: string } | null
 
 /**
- * «Видалити автомат» з A1 і A2 (§6 ТЗ): підтвердження → DELETE.
- * @returns null — користувач передумав; інакше текст для повідомлення
+ * "Delete machine" from A1 and A2 (spec §6): confirm → DELETE.
+ * @returns null if the user changed their mind; otherwise the message text
  */
 export const useDeleteMachine = () => {
   const mutation = useDeleteMachineMutation()

@@ -7,7 +7,7 @@ import styles from './IncidentSuccess.module.scss'
 
 const CLOSE_DELAY_MS = 2000
 
-/** «Дякуємо!» після S5. Відкрито з бота — через 2 с закриваємо застосунок, як після звіту (§4 ТЗ) */
+/** "Thank you!" after S5. Opened from the bot — close the app after 2 s, like after a report (spec §4) */
 export const IncidentSuccess = ({ closesApp, onBackToMachine }: IncidentSuccessProps) => {
   useEffect(() => {
     if (!closesApp) return
@@ -33,7 +33,7 @@ export const IncidentSuccess = ({ closesApp, onBackToMachine }: IncidentSuccessP
             <Button stretched onClick={closeApp}>
               Закрити
             </Button>
-            {/* Поза Telegram закрити нікуди — даємо повернутися */}
+            {/* Outside Telegram there is nothing to close — let the user go back */}
             {isMockedTelegram() && backButton}
           </div>
         ) : (

@@ -4,7 +4,7 @@ import { formatDate, formatPhone } from '../../../../lib/format'
 import type { UserRowProps } from './UserRow.types'
 import styles from './UserRow.module.scss'
 
-/** Рядок A3: ім'я, телефон, @username, дата реєстрації і дії за статусом */
+/** A3 row: name, phone, @username, registration date and actions by status */
 export const UserRow = ({ user, isSelf, isBusy, disabled, onSetStatus }: UserRowProps) => {
   const buttonProps = { disabled: disabled || isBusy, className: styles.button }
   const wideProps = { ...buttonProps, className: cn(styles.button, styles.wide) }

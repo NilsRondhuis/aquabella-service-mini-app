@@ -38,12 +38,12 @@
   margin-top: var(--space-2);
 }
 
-// «Заблокувати» / «Розблокувати» — не на всю ширину, щоб не натиснути випадково
+// "Block" / "Unblock" — not full width, to avoid accidental taps
 .button {
   flex: 0 1 200px;
 }
 
-// Заявка — дві кнопки на всю ширину: в один рядок на вузькому телефоні не влазять
+// A request has two full-width buttons: they do not fit in one row on a narrow phone
 .wide {
   flex-basis: 100%;
 }

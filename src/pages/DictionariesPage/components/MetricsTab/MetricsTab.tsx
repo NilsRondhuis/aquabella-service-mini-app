@@ -30,13 +30,13 @@ const describeMetric = (metric: MetricDefinition) => {
   return [metric.unit, METRIC_TYPE_LABELS[metric.type], norm && `норма ${norm}`].filter(Boolean).join(' · ')
 }
 
-/** Показники: поля «Важливі показники» у звіті в такому порядку. Норма — жовте попередження у звіті й на картці */
+/** Metrics: "Key readings" fields in the report, in this order. The normal range shows a yellow warning in the report and on the card */
 export const MetricsTab = ({ onResult }: MetricsTabProps) => {
   const { data, error, isPending, refetch } = useMetricDefinitionsQuery()
   const reorder = useUpdateMetricMutation()
   const [expandedId, setExpandedId] = useState<string>()
   const [movingId, setMovingId] = useState<string>()
-  // Відкрита форма створення: з нуля або із заготовки
+  // Open create form: from scratch or from a preset
   const [draft, setDraft] = useState<{ id: number; values: MetricFormValues }>()
 
   if (isPending) return <Skeleton rows={5} />

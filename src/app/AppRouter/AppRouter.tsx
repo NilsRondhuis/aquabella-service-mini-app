@@ -13,7 +13,7 @@ import { WorkStatsPage } from '../../pages/WorkStatsPage'
 import { AdminRoute } from '../AdminRoute'
 import { Layout } from '../Layout'
 
-// Адмінські екрани — окремими чанками: сервісант їх не завантажує
+// Admin screens are separate chunks: servicers never download them
 const adminRoutes = [
   { path: ROUTES.ADMIN_MACHINES, lazy: () => import('../../pages/MachinesAdminPage').then((m) => ({ Component: m.MachinesAdminPage })) },
   { path: ROUTES.ADMIN_MACHINE_NEW, lazy: () => import('../../pages/MachineFormPage').then((m) => ({ Component: m.MachineFormPage })) },
@@ -24,11 +24,11 @@ const adminRoutes = [
   { path: ROUTES.ADMIN_INCIDENT, lazy: () => import('../../pages/IncidentPage').then((m) => ({ Component: m.IncidentPage })) },
   { path: ROUTES.ADMIN_SETTINGS, lazy: () => import('../../pages/SettingsPage').then((m) => ({ Component: m.SettingsPage })) },
   { path: ROUTES.ADMIN_USERS, lazy: () => import('../../pages/UsersPage').then((m) => ({ Component: m.UsersPage })) },
-  // Той самий екран, що «Мої роботи», — вже в основному бандлі
+  // Same screen as "My work" — already in the main bundle
   { path: ROUTES.ADMIN_USER_STATS, element: <WorkStatsPage /> },
 ]
 
-// Memory history: адресного рядка в Telegram немає, а hash зайнятий параметрами запуску (#tgWebAppData)
+// Memory history: Telegram has no address bar, and the hash holds launch params (#tgWebAppData)
 const createRouter = () =>
   createMemoryRouter(
     [
@@ -40,18 +40,18 @@ const createRouter = () =>
           { path: ROUTES.METERS, element: <MetersPage /> },
           { path: ROUTES.INCIDENT_NEW, element: <IncidentFormPage /> },
           { path: ROUTES.TASK, element: <TaskPage /> },
-          // Окремим чанком: сервісант відкриває форму рідко — тільки з картки автомата
+          // Separate chunk: servicers open the form rarely — only from the machine card
           { path: ROUTES.TASK_NEW, lazy: () => import('../../pages/TaskFormPage').then((m) => ({ Component: m.TaskFormPage })) },
           { path: ROUTES.REPORT, element: <ReportPage /> },
           { path: ROUTES.SERVICE_RECORD, element: <ServiceRecordPage /> },
           { path: ROUTES.MY_STATS, element: <WorkStatsPage /> },
-          // Решта A1–A5 — далі в етапі 3
+          // The rest of A1–A5 comes later in stage 3
           { element: <AdminRoute />, children: adminRoutes },
           { path: '*', element: <Navigate to={ROUTES.HOME} replace /> },
         ],
       },
     ],
-    // Перший екран — той, на який відкрили з бота; BackButton на ньому закриває застосунок
+    // The first screen is the one opened from the bot; BackButton on it closes the app
     { initialEntries: [getInitialPath()] },
   )
 

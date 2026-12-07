@@ -14,7 +14,7 @@ import type { WorkTypesTabProps } from './WorkTypesTab.types'
 const WORKS_FOOTER =
   'Видалити можна роботу, якої ще немає в задачах і звітах. Інакше її буде лише вимкнено — історія збереже назву'
 
-/** Роботи: у такому порядку їх бачать форми задачі й звіту */
+/** Work types: task and report forms show them in this order */
 export const WorkTypesTab = ({ onResult }: WorkTypesTabProps) => {
   const { data, error, isPending, refetch } = useWorkTypesQuery()
   const reorder = useUpdateWorkTypeMutation()

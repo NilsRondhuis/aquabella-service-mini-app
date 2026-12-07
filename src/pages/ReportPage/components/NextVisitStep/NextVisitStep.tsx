@@ -11,7 +11,7 @@ import styles from './NextVisitStep.module.scss'
 const toggle = (list: string[], key: string, checked: boolean) =>
   checked ? [...list, key] : list.filter((item) => item !== key)
 
-/** Крок 5: план для наступного сервісанта — з'явиться на картці автомата в «На цей візит» */
+/** Step 5: plan for the next servicer — appears on the machine card under "For this visit" */
 export const NextVisitStep = ({
   value,
   metrics,

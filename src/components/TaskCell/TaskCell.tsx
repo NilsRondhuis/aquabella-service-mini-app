@@ -6,7 +6,7 @@ import { Cell } from '../UI/Cell'
 import type { TaskCellProps } from './TaskCell.types'
 import styles from './TaskCell.module.scss'
 
-/** Рядок задачі: автомат, тип, коментар, дедлайн (прострочений — червоним), ціна */
+/** Task row: machine, type, comment, deadline (overdue in red), price */
 export const TaskCell = ({ task, onClick, showAssignee = false, showStatus = true }: TaskCellProps) => {
   const overdue = isTaskOverdue(task)
   const meta = [`до ${formatDate(task.dueAt)}`, task.price !== null && `${formatNumber(task.price)} грн`]

@@ -3,7 +3,7 @@ import { ROUTES } from '../constants/routes'
 import { TASK_TABS } from '../constants/task'
 import { USER_TABS } from '../constants/users'
 
-// Значення ?screen= з кнопок бота (§4 ТЗ)
+// ?screen= values from bot buttons (spec §4)
 const SCREENS = {
   REPORT: 'report',
   MACHINE: 'machine',
@@ -16,7 +16,7 @@ const SCREENS = {
   MY_STATS: 'my-stats',
 } as const
 
-/** ?section= головної: з якого блоку почати */
+/** Home ?section=: which block to start from */
 export const HOME_SECTIONS = {
   MACHINES: 'machines',
 } as const
@@ -24,8 +24,8 @@ export const HOME_SECTIONS = {
 const withQuery = (path: string, query: Record<string, string>) => `${path}?${new URLSearchParams(query)}`
 
 /**
- * Початковий маршрут за параметрами запуску. Невідомий screen — головна.
- * Адмінські екрани для не адміна AdminRoute поверне на головну
+ * Initial route from launch params. Unknown screen → home.
+ * AdminRoute sends non-admins from admin screens back to home
  */
 export const getInitialPath = (search = window.location.search): string => {
   const params = new URLSearchParams(search)
@@ -33,17 +33,17 @@ export const getInitialPath = (search = window.location.search): string => {
   const machineId = params.get('machineId')
 
   switch (screen) {
-    // Звіт тільки по задачі; автомат форма бере із задачі
+    // Reports only via a task; the form takes the machine from the task
     case SCREENS.REPORT: {
       const taskId = params.get('taskId')
       if (!taskId) break
       return generatePath(ROUTES.REPORT, { taskId })
     }
-    // Нагадування про поповнення SIM у боті → картка автомата
+    // SIM top-up reminder in the bot → machine card
     case SCREENS.MACHINE:
       if (!machineId) break
       return generatePath(ROUTES.MACHINE, { machineId })
-    // Для адміна — A1 (етап 3)
+    // For the admin — A1 (stage 3)
     case SCREENS.MACHINES:
       return withQuery(ROUTES.HOME, { section: HOME_SECTIONS.MACHINES })
     case SCREENS.MACHINE_NEW:
@@ -53,23 +53,23 @@ export const getInitialPath = (search = window.location.search): string => {
       const tab = TASK_TABS.find((value) => value === status)
       return tab ? withQuery(ROUTES.ADMIN_TASKS, { status: tab }) : ROUTES.ADMIN_TASKS
     }
-    // «🔁 Повторна задача» під звітом: machineId + type=followup; «📌 Створити задачу» під проблемою: + incidentId
+    // "🔁 Follow-up task" under a report: machineId + type=followup; "📌 Create task" under an incident: + incidentId
     case SCREENS.TASK_NEW: {
       const type = params.get('type')
       const incidentId = params.get('incidentId')
       const query = { ...(machineId && { machineId }), ...(type && { type }), ...(incidentId && { incidentId }) }
       return Object.keys(query).length ? withQuery(ROUTES.TASK_NEW, query) : ROUTES.TASK_NEW
     }
-    // Картка автомата в боті → «⚠️ Повідомити про проблему»: після успіху застосунок закривається
+    // Machine card in the bot → "⚠️ Report a problem": the app closes after success
     case SCREENS.INCIDENT_NEW:
       if (!machineId) break
       return generatePath(ROUTES.INCIDENT_NEW, { machineId })
-    // «👷 Сервісанти»: tab=stats — «Роботи за місяць»; без tab екран сам відкриє заявки, якщо вони є
+    // "👷 Servicers": tab=stats — "Monthly work"; without tab the screen opens pending requests if there are any
     case SCREENS.SERVICERS: {
       const tab = USER_TABS.find((value) => value === params.get('tab'))
       return tab ? withQuery(ROUTES.ADMIN_USERS, { tab }) : ROUTES.ADMIN_USERS
     }
-    // «👤 Профіль» → «📊 Мої роботи за місяць» (будь-яка роль) — поточний місяць
+    // "👤 Profile" → "📊 My monthly work" (any role) — current month
     case SCREENS.MY_STATS:
       return ROUTES.MY_STATS
   }

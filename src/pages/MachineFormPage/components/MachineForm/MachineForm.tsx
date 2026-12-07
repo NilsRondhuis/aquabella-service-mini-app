@@ -36,7 +36,7 @@ import { SimCardFields } from '../SimCardFields'
 import type { MachineFormProps } from './MachineForm.types'
 import styles from './MachineForm.module.scss'
 
-// ChoiceGroup працює з рядками, а «не перевірявся» в API — null
+// ChoiceGroup works with strings, while "not checked" is null in the API
 const STATUS_OPTIONS = (['green', 'yellow', 'red', 'none'] as const).map((value) => ({
   value,
   label: MACHINE_STATUS_LABELS[value],
@@ -46,12 +46,12 @@ const fromStatusOption = (option: (typeof STATUS_OPTIONS)[number]['value']): Mac
   option === 'none' ? null : option
 
 const scrollToFirstError = () =>
-  // Після рендеру помилок
+  // After errors render
   requestAnimationFrame(() =>
     document.querySelector('[aria-invalid="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
   )
 
-/** A2 — створення або редагування автомата (тільки адмін). PATCH надсилає тільки змінені поля */
+/** A2 — create or edit a machine (admin only). PATCH sends changed fields only */
 export const MachineForm = ({ machine }: MachineFormProps) => {
   const isEdit = Boolean(machine)
   const navigate = useNavigate()
@@ -63,7 +63,7 @@ export const MachineForm = ({ machine }: MachineFormProps) => {
 
   const [initialValues] = useState(() => (machine ? fromMachine(machine) : EMPTY_FORM))
   const [values, setValues] = useState(initialValues)
-  // Помилки валідації показуємо після першої спроби зберегти, а не під час набору
+  // Show validation errors after the first save attempt, not while typing
   const [showErrors, setShowErrors] = useState(false)
   const [serverErrors, setServerErrors] = useState<FormErrors>({})
   const [submitError, setSubmitError] = useState<string>()
@@ -86,7 +86,7 @@ export const MachineForm = ({ machine }: MachineFormProps) => {
     error: errors[field],
   })
 
-  // Після збереження — картка автомата замість форми; назад з неї — туди ж, куди й з форми
+  // After saving — the machine card replaces the form; back from it goes where the form's back would
   const goToCard = (machineId: string, text: string) =>
     navigate(generatePath(ROUTES.MACHINE, { machineId }), {
       replace: true,
@@ -130,7 +130,7 @@ export const MachineForm = ({ machine }: MachineFormProps) => {
       } else if (isApiError(error, 404)) {
         setSubmitError('Автомат не знайдено — можливо, його вже видалили')
       } else {
-        // 400 — повідомлення валідатора можна показати у формі (§7 ТЗ)
+        // 400 — the validator message can be shown in the form (spec §7)
         setSubmitError(isApiError(error, 400) ? error.message : getErrorText(error))
       }
     }

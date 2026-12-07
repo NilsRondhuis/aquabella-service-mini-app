@@ -15,7 +15,7 @@
   width: 100%;
   max-width: 280px;
   border-radius: var(--radius-s);
-  // QR чорний на білому — у темній темі теж має лишатися контрастним
+  // QR is black on white — it must stay high-contrast in the dark theme too
   background: #fff;
 }
 

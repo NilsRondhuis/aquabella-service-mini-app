@@ -8,7 +8,7 @@ export const Layout = () => {
   return (
     <main className={styles.layout}>
       <Outlet />
-      {/* Новий екран — згори; назад — на ту ж позицію списку */}
+      {/* New screen — from the top; going back — to the same list position */}
       <ScrollRestoration />
     </main>
   )

@@ -6,7 +6,7 @@ export interface ChoiceOption<T extends string> {
 export interface ChoiceGroupProps<T extends string> {
   label: string
   options: ChoiceOption<T>[]
-  /** null — нічого не вибрано */
+  /** null — nothing selected */
   value: T | null
   onChange: (value: T) => void
   error?: string

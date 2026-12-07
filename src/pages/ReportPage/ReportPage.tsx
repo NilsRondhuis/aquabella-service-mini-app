@@ -20,8 +20,8 @@ import { ReportSuccess } from './components/ReportSuccess'
 import styles from './ReportPage.module.scss'
 
 /**
- * S3 — сервісний звіт. Тільки по своїй задачі в роботі: автомат береться з GET /api/tasks/{taskId}.
- * Чернетка — за ключем report:<taskId>
+ * S3 — service report. Only for your own claimed task: the machine comes from GET /api/tasks/{taskId}.
+ * Draft is stored under the key report:<taskId>
  */
 export const ReportPage = () => {
   const { taskId = '' } = useParams()
@@ -38,14 +38,14 @@ export const ReportPage = () => {
       const saved = await loadDraft<ReportDraft>(getReportDraftKey(taskId))
       return saved?.version === REPORT_DRAFT_VERSION ? saved : null
     },
-    // Чернетку читаємо один раз при відкритті — далі форма веде її сама
+    // Read the draft once on open — after that the form manages it
     staleTime: Infinity,
     gcTime: 0,
   })
 
   if (isSubmitted) return <ReportSuccess />
 
-  // Сервісант бачить тільки свої задачі — чужа або неіснуюча дає 404
+  // Servicers see only their own tasks — someone else's or a missing one returns 404
   if (isApiError(task.error, 404)) return <Placeholder fullScreen icon="🔍" title="Задачу не знайдено" />
   const error = task.error ?? machine.error ?? dictionaries.error
   if (error) {

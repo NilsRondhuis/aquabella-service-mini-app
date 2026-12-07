@@ -1,4 +1,4 @@
-// Значення не переносимо: велика сума просто зсуває плитку на новий рядок
+// Values do not wrap: a large amount simply moves the tile to a new row
 .tiles {
   display: flex;
   flex-wrap: wrap;

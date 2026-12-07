@@ -3,7 +3,7 @@ import { cn } from '../../../lib/cn'
 import type { SelectProps } from './Select.types'
 import styles from './Select.module.scss'
 
-/** Нативний select — на телефоні відкриває системний список */
+/** Native select — opens the system picker on phones */
 export const Select = ({ label, options, id, className, ...props }: SelectProps) => {
   const generatedId = useId()
   const selectId = id ?? generatedId

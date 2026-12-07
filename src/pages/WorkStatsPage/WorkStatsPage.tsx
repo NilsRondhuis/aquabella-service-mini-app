@@ -14,8 +14,8 @@ import { StatsSummary } from './components/StatsSummary'
 import styles from './WorkStatsPage.module.scss'
 
 /**
- * Роботи за місяць: «Мої роботи» (S1, без userId) або роботи виконавця для адміна (A3, з userId).
- * Підсумок, перемикач місяця й список звітів; тап → звіт з фото
+ * Monthly work: "My work" (S1, no userId) or a servicer's work for the admin (A3, with userId).
+ * Summary, month switcher and report list; tap → report with photos
  */
 export const WorkStatsPage = () => {
   const { userId } = useParams()

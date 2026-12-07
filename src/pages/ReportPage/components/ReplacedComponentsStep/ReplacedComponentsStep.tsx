@@ -16,8 +16,8 @@ const describe = (component: ReplacedComponentsStepProps['components'][number]) 
 }
 
 /**
- * Крок «Які компоненти замінили»: бекенд поставить відміченим дату встановлення = дата звіту,
- * і відлік до наступної заміни почнеться заново. Немає компонентів — кроку немає
+ * "Which components were replaced" step: the backend sets the install date of the checked ones to the report date,
+ * and the countdown to the next replacement restarts. No components — no step
  */
 export const ReplacedComponentsStep = ({
   components,
@@ -27,11 +27,11 @@ export const ReplacedComponentsStep = ({
   onEnabledChange,
   onChange,
 }: ReplacedComponentsStepProps) => {
-  // Без id компонент не можна передати — у відповідях бекенду id є завжди
+  // A component cannot be sent without an id — backend responses always include it
   const replaceable = components.filter((component) => component.id)
   if (!replaceable.length) return null
 
-  // Бекенд запише показники цього звіту в baseline нової мембрани
+  // The backend stores this report's readings as the new membrane's baseline
   const isMembraneReplaced = replaceable.some(
     (component) => component.kind === 'membrane' && component.id && value.includes(component.id),
   )

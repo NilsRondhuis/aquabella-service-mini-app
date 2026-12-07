@@ -58,18 +58,18 @@ const scrollToFirstError = () =>
   )
 
 /**
- * A7 — нова задача. Після публікації вона одразу з'являється в групі сервісантів.
- * Сервісант (з картки автомата) — той самий флоу, але без додавання робіт у довідник
+ * A7 — new task. Once published, it appears in the servicers' group right away.
+ * Servicers (from the machine card) get the same flow, but cannot add work types to the dictionary
  */
 const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
   const navigate = useNavigate()
   const isInitialScreen = useIsInitialScreen()
   const { isAdmin } = useCurrentUser()
   const [searchParams] = useSearchParams()
-  // Відкрито з картки автомата або з бота з machineId — автомат зафіксований
+  // Opened from the machine card or from the bot with machineId — the machine is locked
   const lockedMachineId = searchParams.get('machineId')
 
-  // По проблемі (A8 чи бот) коментар = її опис; адмін може його змінити
+  // For an incident (A8 or the bot) the comment = its description; the admin may change it
   const [initialValues] = useState(() =>
     createEmptyTaskForm(lockedMachineId, parseTaskType(searchParams.get('type')), incident?.description),
   )
@@ -86,10 +86,10 @@ const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
 
   const allowLeave = useLeaveConfirmation(JSON.stringify(values) !== JSON.stringify(initialValues))
 
-  // Рекомендації попереднього сервісанта; роботи адмін відмічає сам
+  // Previous servicer's recommendations; work types are checked by the admin
   const { metrics } = useDictionaryMaps()
   const adviceItems = machine.data ? getAdviceItems(machine.data.nextVisitPlan, metrics) : []
-  // Дедлайн за замовчуванням — поки адмін не змінив поле сам
+  // Default deadline — until the admin changes the field
   const defaultDueDays = settings.data?.defaultDueDays
   const resolved: ResolvedTaskForm = {
     ...values,
@@ -102,7 +102,7 @@ const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
   const setField = <K extends keyof TaskFormValues>(field: K, value: TaskFormValues[K]) =>
     setValues((current) => ({ ...current, [field]: value }))
 
-  // Пошук робіт — тільки коли список довгий
+  // Work search — only when the list is long
   const workTypes = dictionaries.data?.workTypes ?? []
   const showWorkSearch = workTypes.length > WORK_SEARCH_FROM
   const workSearchQuery = showWorkSearch ? workSearch.trim().toLowerCase() : ''
@@ -129,14 +129,14 @@ const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
   }
 
   const publish = async () => {
-    // Перегляд відкривається тільки з завантаженим автоматом
+    // The preview opens only once the machine has loaded
     if (!machine.data) return
     setSubmitError(undefined)
     try {
       await mutation.mutateAsync(toTaskCreateBody(resolved, machine.data.nextVisitPlan))
       haptic.success()
       allowLeave()
-      // Списку всіх задач сервісант не бачить — повертаємо на картку автомата
+      // Servicers cannot see the full task list — return to the machine card
       const target = isAdmin
         ? `${ROUTES.ADMIN_TASKS}?${new URLSearchParams({ status: 'open' })}`
         : generatePath(ROUTES.MACHINE, { machineId: machine.data.id })
@@ -189,7 +189,7 @@ const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
           selectedId={values.machineId}
           locked={Boolean(lockedMachineId)}
           error={errors.machineId}
-          // Рекомендації в іншого автомата свої — вибір скидаємо
+          // A different machine has its own recommendations — reset the selection
           onSelect={(machineId) => setValues((current) => ({ ...current, machineId, advice: [] }))}
         />
       </Section>
@@ -223,7 +223,7 @@ const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
       )}
 
       <Section
-        // Пошук може сховати відмічені — кількість видно завжди
+        // Search may hide checked items — the count is always visible
         header={values.works.length ? `Роботи * · відмічено ${values.works.length}` : 'Роботи *'}
         footer={errors.works}
       >
@@ -266,11 +266,11 @@ const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
             ))}
           </div>
         )}
-        {/* Довідник робіт поповнює тільки адмін */}
+        {/* Only the admin adds work types to the dictionary */}
         {isAdmin && dictionaries.data && (
           <NewWorkType
             workTypes={dictionaries.data.workTypes}
-            // Щойно створену роботу одразу відмічаємо; пошук скидаємо, щоб її було видно
+            // Check the newly created work type right away; reset the search so it is visible
             onCreated={(workType) => {
               setWorkSearch('')
               toggleWork(workType.key, true)
@@ -305,7 +305,7 @@ const TaskForm = ({ incident, incidentFailed }: TaskFormProps) => {
   )
 }
 
-/** ?incidentId= — спершу вантажимо проблему: її опис стає початковим коментарем */
+/** ?incidentId= — load the incident first: its description becomes the initial comment */
 export const TaskFormPage = () => {
   const [searchParams] = useSearchParams()
   const incidentId = searchParams.get('incidentId')
@@ -321,6 +321,6 @@ export const TaskFormPage = () => {
     )
   }
 
-  // Проблему не вдалося отримати — форма все одно працює, тільки без опису
+  // Failed to load the incident — the form still works, just without the description
   return <TaskForm incident={incident.data} incidentFailed={Boolean(incidentId && incident.isError)} />
 }

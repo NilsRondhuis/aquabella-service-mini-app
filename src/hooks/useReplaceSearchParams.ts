@@ -6,9 +6,9 @@ import { useIsInitialScreen } from './useBackButton'
 type SearchParamsInit = Parameters<SetURLSearchParams>[0]
 
 /**
- * Параметри адреси (вкладка, місяць) без нового кроку в історії.
- * replace міняє key запису — зберігаємо позначку першого екрана, інакше BackButton
- * після перемикання вкладки не закриє застосунок, а піде «назад» у порожнечу
+ * URL params (tab, month) without a new history entry.
+ * replace changes the entry key — keep the first-screen marker, otherwise BackButton
+ * after switching tabs will not close the app and will navigate "back" into nothing
  */
 export const useReplaceSearchParams = () => {
   const [searchParams, setSearchParams] = useSearchParams()

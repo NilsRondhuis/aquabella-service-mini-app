@@ -14,7 +14,7 @@ const RESULT_OPTIONS = (Object.keys(WORK_RESULT_LABELS) as WorkResult[]).map((va
   label: WORK_RESULT_LABELS[value],
 }))
 
-/** Крок 2: які роботи виконувались і з яким результатом. У запит — тільки відмічені */
+/** Step 2: which work was done and with what result. Only checked items go into the request */
 export const WorksStep = ({ workTypes, works, errors, onChange }: WorksStepProps) => {
   const sorted = [...workTypes].sort((a, b) => a.order - b.order)
 

@@ -13,8 +13,8 @@ import { formatNumber, getCurrentMonth } from '../../../../lib/format'
 import styles from './StatsTab.module.scss'
 
 /**
- * A3 «Роботи за місяць»: усі активні виконавці — сервісанти й адміни — з підсумком.
- * Хто виконав більше, той вище (сортує бекенд). Тап → роботи виконавця за той самий місяць
+ * A3 "Monthly work": all active assignees — servicers and admins — with totals.
+ * Whoever did more is higher (sorted by the backend). Tap → that person's work for the same month
  */
 export const StatsTab = () => {
   const navigate = useNavigate()

@@ -3,8 +3,8 @@ import { useBlocker } from 'react-router'
 import { confirmPopup, setClosingConfirmation } from '../lib/telegram'
 
 /**
- * Підтвердження при виході з форми з незбереженими змінами (§7 ТЗ).
- * @returns allowLeave — викликати перед переходом після успішного збереження
+ * Confirmation when leaving a form with unsaved changes (spec §7).
+ * @returns allowLeave — call it before navigating after a successful save
  */
 export const useLeaveConfirmation = (isDirty: boolean) => {
   const allowedRef = useRef(false)
@@ -21,7 +21,7 @@ export const useLeaveConfirmation = (isDirty: boolean) => {
     }).then((confirmed) => (confirmed ? blocker.proceed() : blocker.reset()))
   }, [blocker])
 
-  // Закриття всього застосунку хрестиком Telegram
+  // Closing the whole app with the Telegram close button
   useEffect(() => {
     setClosingConfirmation(isDirty)
     return () => {

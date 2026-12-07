@@ -3,9 +3,9 @@ import type { MetricFormValues } from '../../dictionaryForm'
 import type { DictionaryResult } from '../../DictionariesPage.types'
 
 export interface MetricCreateFormProps {
-  /** Порожня форма або заготовка (типовий показник) */
+  /** Empty form or a preset (default metric) */
   initialValues: MetricFormValues
-  /** Усі показники, включно з вимкненими — для перевірки ключа й порядку */
+  /** All metrics, including disabled ones — for key and order checks */
   metrics: MetricDefinition[]
   onCancel: () => void
   onCreated: (result: DictionaryResult) => void

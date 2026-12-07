@@ -7,7 +7,7 @@ import { Section } from '../../../../components/UI/Section'
 import { Skeleton } from '../../../../components/UI/Skeleton'
 import { ROUTES } from '../../../../constants/routes'
 
-/** S1 «Мої задачі» — взяті в роботу. Тап → задача, звідти «Заповнити звіт» */
+/** S1 "My tasks" — claimed ones. Tap → task, and from there "Fill in report" */
 export const TasksSection = () => {
   const navigate = useNavigate()
   const { data: tasks, error, isPending, refetch } = useMyTasksQuery()
@@ -19,7 +19,7 @@ export const TasksSection = () => {
       return <Placeholder compact title="Задач у роботі немає" description="Нові задачі приходять у групу в боті" />
     }
 
-    // Статус однаковий («В роботі») — праворуч не показуємо
+    // The status is always the same ("In progress") — do not show it on the right
     return tasks.map((task) => (
       <TaskCell
         key={task.id}

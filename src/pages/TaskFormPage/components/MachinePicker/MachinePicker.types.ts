@@ -1,6 +1,6 @@
 export interface MachinePickerProps {
   selectedId: string | null
-  /** Відкрито з machineId (з картки або бота) — змінити не можна */
+  /** Opened with machineId (from the card or the bot) — cannot be changed */
   locked: boolean
   error?: string
   onSelect: (machineId: string | null) => void

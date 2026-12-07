@@ -2,11 +2,11 @@ import type { User, UserStatus } from '../../../../api/types'
 
 export interface UserRowProps {
   user: User
-  /** Власний рядок адміна — без дій */
+  /** The admin's own row — no actions */
   isSelf: boolean
-  /** Іде запит саме по цьому користувачу */
+  /** A request for this very user is in progress */
   isBusy: boolean
-  /** Інший запит — кнопки неактивні */
+  /** Another request is running — buttons are disabled */
   disabled: boolean
   onSetStatus: (status: Exclude<UserStatus, 'pending'>) => void
 }

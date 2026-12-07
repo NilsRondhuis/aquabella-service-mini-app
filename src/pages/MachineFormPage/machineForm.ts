@@ -2,22 +2,22 @@ import type { MachineComponent, MachineCreate, MachineDetails, MachineStatus, Ma
 import { SIM_KEYS } from '../../constants/machine'
 import { parseDecimal, toDateInput, toDecimalInput } from '../../lib/format'
 
-// Стан полів форми A2 — рядки, як їх вводить користувач.
-// У запит перетворюють toCreateBody (POST) і toUpdateBody (PATCH тільки змінених полів)
+// A2 form field state — strings, as the user types them.
+// Converted to a request by toCreateBody (POST) and toUpdateBody (PATCH with changed fields only)
 
 export interface ComponentValues {
-  /** Є в наявних компонентах — без нього бекенд вважатиме компонент новим і загубить історію замін */
+  /** Present for existing components — without it the backend treats the component as new and loses its replacement history */
   id?: string
   kind: MachineComponent['kind']
   name: string
   installedAt: string
   replaceEveryDays: string
-  /** Показники нової мембрани — тільки для kind: membrane (для інших бекенд відповість 400) */
+  /** New-membrane readings — only for kind: membrane (the backend returns 400 for others) */
   baselinePerformance: string
   baselineTds: string
 }
 
-/** SIM-картка точки: номер і дати поповнення ('YYYY-MM-DD') */
+/** Site SIM card: number and top-up dates ('YYYY-MM-DD') */
 export interface SimValues {
   phone: string
   toppedUpAt: string
@@ -38,22 +38,22 @@ export interface MachineFormValues {
   waterTariff: string
   electricityTariff: string
   financeNote: string
-  /** Показання на момент встановлення — тільки при створенні */
+  /** Meter readings at installation — create only */
   initialElectricity: string
   initialWater: string
-  /** Тільки редагування */
+  /** Edit only */
   status: MachineStatus
   statusNote: string
   nextServiceAt: string
   isActive: boolean
 }
 
-/** Поля-рядки — для простих Input / Textarea */
+/** String fields — for plain Input / Textarea */
 export type TextField = {
   [K in keyof MachineFormValues]: MachineFormValues[K] extends string ? K : never
 }[keyof MachineFormValues]
 
-/** Ключ — назва поля або `components.<i>.<поле>` */
+/** Key — field name or `components.<i>.<field>` */
 export type FormErrors = Partial<Record<string, string>>
 
 const EMPTY_SIM: SimValues = { phone: '', toppedUpAt: '', nextTopUpAt: '' }
@@ -89,13 +89,13 @@ export const EMPTY_COMPONENT: ComponentValues = {
   baselineTds: '',
 }
 
-// Ліміти — як у Joi-схемі бекенду (shemas/machine.ts)
+// Limits match the backend Joi schema (shemas/machine.ts)
 export const TEXT_MAX_LENGTH = 200
 export const SERVICE_PERIOD_DAYS = { min: 1, max: 1095 }
 
 const parseInteger = (input: string) => (/^\d+$/.test(input.trim()) ? Number(input.trim()) : null)
 
-// Бекенд нормалізує будь-який UA-формат; тут лише відсікаємо явно неповні номери
+// The backend normalizes any UA format; here we only reject obviously incomplete numbers
 const isValidPhone = (phone: string) => /^(380\d{9}|0\d{9})$/.test(phone.replace(/\D/g, ''))
 
 export const validateMachineForm = (values: MachineFormValues): FormErrors => {
@@ -113,7 +113,7 @@ export const validateMachineForm = (values: MachineFormValues): FormErrors => {
   for (const key of SIM_KEYS) {
     const { phone, toppedUpAt, nextTopUpAt } = values[key]
     if (phone.trim() && !isValidPhone(phone)) errors[`${key}.phone`] = 'Формат: 050 111 22 33'
-    // Дати ISO порівнюються як рядки
+    // ISO dates compare as strings
     if (toppedUpAt && nextTopUpAt && nextTopUpAt < toppedUpAt) {
       errors[`${key}.nextTopUpAt`] = 'Не раніше дати поповнення'
     }
@@ -130,7 +130,7 @@ export const validateMachineForm = (values: MachineFormValues): FormErrors => {
     if (values[field].trim() && parseDecimal(values[field]) === null) errors[field] = 'Введіть число, напр. 52,4'
   }
 
-  // Обидва показання разом або жодного (§6 ТЗ, A2)
+  // Both readings or neither (spec §6, A2)
   const meters = [
     ['initialElectricity', values.initialElectricity],
     ['initialWater', values.initialWater],
@@ -164,7 +164,7 @@ export const validateMachineForm = (values: MachineFormValues): FormErrors => {
 const optionalText = (value: string) => value.trim() || undefined
 const optionalNumber = (value: string) => (value.trim() ? (parseDecimal(value) ?? undefined) : undefined)
 
-/** SIM без жодного заповненого поля не надсилаємо */
+/** A SIM with no filled fields is not sent */
 const toSimInput = ({ phone, toppedUpAt, nextTopUpAt }: SimValues) =>
   phone.trim() || toppedUpAt || nextTopUpAt
     ? {
@@ -177,8 +177,8 @@ const toSimInput = ({ phone, toppedUpAt, nextTopUpAt }: SimValues) =>
 const nullableNumber = (value: string) => (value.trim() ? (parseDecimal(value) ?? null) : null)
 
 /**
- * Компонент у запиті. baseline — тільки мембрані: при створенні порожній не надсилаємо,
- * при PATCH (масив іде цілим) порожній → null, щоб адмін міг очистити показники
+ * Component in the request. baseline is for membranes only: on create an empty one is omitted,
+ * on PATCH (the whole array is sent) empty → null, so the admin can clear the readings
  */
 const toComponentBody = (component: ComponentValues, { forPatch = false } = {}): MachineComponent => {
   const performance = nullableNumber(component.baselinePerformance)
@@ -195,7 +195,7 @@ const toComponentBody = (component: ComponentValues, { forPatch = false } = {}):
   }
 }
 
-/** Тіло POST /api/machines. Порожні поля не надсилаємо. Викликати після успішної валідації */
+/** POST /api/machines body. Empty fields are omitted. Call after successful validation */
 export const toCreateBody = (values: MachineFormValues): MachineCreate => {
   const finance = {
     rent: optionalNumber(values.rent),
@@ -224,14 +224,14 @@ export const toCreateBody = (values: MachineFormValues): MachineCreate => {
   }
 }
 
-// ?? '' — форма не має падати від неповних даних, навіть якщо за контрактом поле обов'язкове
+// ?? '' — the form must not crash on incomplete data, even if the contract says the field is required
 const toSimValues = ({ phone, toppedUpAt, nextTopUpAt }: MachineDetails['gsm']): SimValues => ({
   phone: phone ?? '',
   toppedUpAt: toDateInput(toppedUpAt),
   nextTopUpAt: toDateInput(nextTopUpAt),
 })
 
-/** Значення форми з наявного автомата — для редагування */
+/** Form values from an existing machine — for editing */
 export const fromMachine = (machine: MachineDetails): MachineFormValues => ({
   ...EMPTY_FORM,
   number: String(machine.number),
@@ -261,7 +261,7 @@ export const fromMachine = (machine: MachineDetails): MachineFormValues => ({
   isActive: machine.isActive,
 })
 
-/** Повний «знімок» у форматі PATCH: порожнє → null (дати, числа) або '' (текст) — так бекенд очищає поле */
+/** Full "snapshot" in PATCH format: empty → null (dates, numbers) or '' (text) — that is how the backend clears a field */
 const toPatchShape = (values: MachineFormValues) => ({
   number: Number(values.number.trim()),
   name: values.name.trim(),
@@ -291,13 +291,13 @@ const toSimPatch = ({ phone, toppedUpAt, nextTopUpAt }: SimValues) => ({
   nextTopUpAt: nextTopUpAt || null,
 })
 
-// Вкладені об'єкти бекенд оновлює частково — надсилаємо тільки змінені підполя.
-// components — цілим масивом (§6 ТЗ, A2)
+// The backend updates nested objects partially — send only changed subfields.
+// components — the whole array (spec §6, A2)
 const PARTIAL_OBJECTS = ['gsm', 'payPass', 'finance'] as const
 
 const isEqual = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
-/** Тіло PATCH /api/machines/{id}: тільки змінені поля. null — змін немає */
+/** PATCH /api/machines/{id} body: changed fields only. null — no changes */
 export const toUpdateBody = (initial: MachineFormValues, values: MachineFormValues): MachineUpdate | null => {
   const before = toPatchShape(initial)
   const after = toPatchShape(values)

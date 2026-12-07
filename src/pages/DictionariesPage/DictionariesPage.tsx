@@ -15,11 +15,11 @@ const TABS: { value: DictionaryTab; label: string }[] = [
 const parseTab = (value: string | null): DictionaryTab => (value === 'works' ? 'works' : 'metrics')
 
 /**
- * A4 — довідники (адмін): показники для звіту і роботи для задач і звітів.
- * Ключі незмінні — на них посилаються старі звіти; показники лише вимикаються
+ * A4 — dictionaries (admin): report metrics and work types for tasks and reports.
+ * Keys are immutable — old reports reference them; metrics can only be disabled
  */
 export const DictionariesPage = () => {
-  // Вкладка в адресі — «Назад» з інших екранів повертає на неї
+  // Tab in the URL — "Back" from other screens returns to it
   const [searchParams, setSearchParams] = useReplaceSearchParams()
   const tab = parseTab(searchParams.get('tab'))
   const [result, setResult] = useState<DictionaryResult>()

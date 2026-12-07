@@ -2,10 +2,10 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchPhotoBlob } from '../api/photos'
 
 /**
- * Фото з бекенду потребує Authorization, тому <img src={url}> не працює:
- * вантажимо blob через fetch і показуємо через object URL.
- * URL живе в кеші запиту й не відкликається: фото в сесії mini-app небагато,
- * а відкликання в cleanup ламає картинку в StrictMode (подвійний ефект)
+ * Backend photos require Authorization, so <img src={url}> does not work:
+ * fetch a blob and show it via an object URL.
+ * The URL lives in the query cache and is never revoked: a mini-app session has few photos,
+ * and revoking in cleanup breaks the image in StrictMode (double effect)
  */
 export const useAuthorizedImageUrl = (url: string) => {
   const { data: src, isError } = useQuery({

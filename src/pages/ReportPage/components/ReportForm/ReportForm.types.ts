@@ -1,7 +1,7 @@
 import type { Dictionaries, MachineDetails, Task } from '../../../../api/types'
 import type { ReportFormValues } from '../../reportForm'
 
-/** Як чернетка лежить у сховищі */
+/** How the draft is stored */
 export interface ReportDraft {
   version: number
   savedAt: string
@@ -12,7 +12,7 @@ export interface ReportFormProps {
   task: Task
   machine: MachineDetails
   dictionaries: Dictionaries
-  /** Відновлена чернетка — інакше значення за замовчуванням */
+  /** Restored draft — otherwise default values */
   draft: ReportDraft | null
   onSubmitted: () => void
 }

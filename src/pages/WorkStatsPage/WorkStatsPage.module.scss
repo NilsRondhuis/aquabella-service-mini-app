@@ -18,7 +18,7 @@
   color: var(--color-subtitle);
 }
 
-// Інший місяць ще вантажиться — показуємо попередній приглушеним
+// Another month is still loading — show the previous one dimmed
 .loading {
   opacity: 0.5;
   transition: opacity 0.2s;

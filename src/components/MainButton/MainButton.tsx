@@ -15,7 +15,7 @@ import styles from './MainButton.module.scss'
 
 const TelegramMainButton = ({ text, disabled = false, loading = false, onClick }: MainButtonProps) => {
   useEffect(() => {
-    // Деякі клієнти не змінюють вигляд вимкненої кнопки — фарбуємо самі
+    // Some clients do not restyle a disabled button — paint it ourselves
     setMainButtonParams.ifAvailable({
       text,
       isVisible: true,
@@ -41,8 +41,8 @@ const TelegramMainButton = ({ text, disabled = false, loading = false, onClick }
   return null
 }
 
-// Dev поза Telegram — HTML-кнопка внизу екрана замість нативної.
-// Портали: відступ — у кінець сторінки, а не посеред форми
+// Dev outside Telegram: an HTML button at the bottom of the screen instead of the native one.
+// Portal: the spacer goes at the end of the page, not in the middle of the form
 const FallbackMainButton = ({ text, disabled, loading, onClick }: MainButtonProps) =>
   createPortal(
     <>
@@ -56,6 +56,6 @@ const FallbackMainButton = ({ text, disabled, loading, onClick }: MainButtonProp
     document.getElementById('root') ?? document.body,
   )
 
-/** Головна дія форми — Telegram MainButton (§7 ТЗ) */
+/** The form's primary action — Telegram MainButton (spec §7) */
 export const MainButton = (props: MainButtonProps) =>
   isMockedTelegram() ? <FallbackMainButton {...props} /> : <TelegramMainButton {...props} />

@@ -1,6 +1,6 @@
 import { emitEvent, mockTelegramEnv } from '@telegram-apps/sdk-react'
 
-// Палітри Telegram Desktop у форматі Telegram (snake_case) — щоб поза Telegram перевіряти обидві теми (за системною)
+// Telegram Desktop palettes in Telegram format (snake_case) — to test both themes outside Telegram (follows the system theme)
 const LIGHT_THEME = {
   accent_text_color: '#168acd',
   bg_color: '#ffffff',
@@ -39,8 +39,8 @@ const DARK_THEME = {
 
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 }
 
-// SDK вимагає поле signature, якого немає в initData з `npm run init-data` бекенду.
-// Додаємо його тільки для SDK; на API йде оригінальний рядок, інакше зламається hash
+// The SDK requires a signature field that initData from the backend's `npm run init-data` lacks.
+// Add it for the SDK only; the API gets the original string, otherwise the hash breaks
 const withSignature = (initData: string) => {
   const params = new URLSearchParams(initData)
   if (!params.has('signature')) params.set('signature', 'dev')
@@ -48,14 +48,14 @@ const withSignature = (initData: string) => {
 }
 
 /**
- * Тільки dev: імітує Telegram поза ним з initData з VITE_DEV_INIT_DATA.
- * Без змінної — нічого не робить, і застосунок покаже «Відкрийте через бота».
- * @returns initData для заголовка Authorization або undefined, якщо не мокали
+ * Dev only: mocks Telegram outside of it using initData from VITE_DEV_INIT_DATA.
+ * Without the variable it does nothing, and the app shows "Open via the bot".
+ * @returns initData for the Authorization header, or undefined if not mocked
  */
 export const mockDevTelegramEnv = (): string | undefined => {
   const initData = import.meta.env.VITE_DEV_INIT_DATA
-  // Не isTMA(): після перезавантаження вкладки він бачить параметри з sessionStorage і вважає це Telegram.
-  // Справжній Telegram завжди передає параметри запуску в hash
+  // Not isTMA(): after a tab reload it sees params from sessionStorage and assumes Telegram.
+  // Real Telegram always passes launch params in the hash
   if (!initData || window.location.hash.includes('tgWebAppData')) return
 
   const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -68,7 +68,7 @@ export const mockDevTelegramEnv = (): string | undefined => {
       tgWebAppVersion: '8.0',
       tgWebAppPlatform: 'tdesktop',
     },
-    // Відповіді на запити, які в Telegram обробляє клієнт, — інакше mount() не завершиться
+    // Responses to requests that the Telegram client normally handles — otherwise mount() never resolves
     onEvent: (event, next) => {
       switch (event[0]) {
         case 'web_app_request_theme':

@@ -1,14 +1,14 @@
 import type { MetricType } from '../api/types'
 import { MEMBRANE_METRIC_KEYS } from './machine'
 
-// Ліміти — як у Joi-схемі бекенду (shemas/dictionary.ts)
+// Limits match the backend Joi schema (shemas/dictionary.ts)
 export const DICTIONARY_LIMITS = {
   LABEL: 100,
   UNIT: 20,
   KEY: 40,
 } as const
 
-/** Формат ключа: camelCase латиницею, 2–40 символів */
+/** Key format: Latin camelCase, 2–40 characters */
 export const DICTIONARY_KEY_PATTERN = /^[a-z][a-zA-Z0-9]{1,39}$/
 
 export const METRIC_TYPE_LABELS: Record<MetricType, string> = {
@@ -24,8 +24,8 @@ export interface MetricPreset {
 }
 
 /**
- * Типові показники. Ключі мембрани має знати картка автомата —
- * з ними вона порівнює останні заміри з показниками нової мембрани
+ * Default metrics. The machine card must know the membrane keys —
+ * it compares the latest readings against the new-membrane values
  */
 export const METRIC_PRESETS: MetricPreset[] = [
   { key: MEMBRANE_METRIC_KEYS.performance, label: 'Продуктивність мембрани', unit: 'л/хв' },

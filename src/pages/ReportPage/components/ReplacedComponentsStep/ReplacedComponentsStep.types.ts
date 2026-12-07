@@ -2,10 +2,10 @@ import type { MachineComponent } from '../../../../api/types'
 
 export interface ReplacedComponentsStepProps {
   components: MachineComponent[]
-  /** id відмічених компонентів */
+  /** ids of the checked components */
   value: string[]
   enabled: boolean
-  /** Чи увімкнено показники — від цього залежить підказка про заміну мембрани */
+  /** Whether metrics are enabled — the membrane replacement hint depends on it */
   metricsEnabled: boolean
   onEnabledChange: (enabled: boolean) => void
   onChange: (ids: string[]) => void

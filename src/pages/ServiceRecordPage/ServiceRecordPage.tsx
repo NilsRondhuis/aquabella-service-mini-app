@@ -18,7 +18,7 @@ import { formatDateTime, formatIsoDate } from '../../lib/format'
 import { formatMetricValue, isMetricOutOfRange } from '../../lib/machine'
 import styles from './ServiceRecordPage.module.scss'
 
-/** Надісланий звіт: показники, роботи, стан, фото, план на наступний візит */
+/** Submitted report: metrics, work, condition, photos, next visit plan */
 export const ServiceRecordPage = () => {
   const { recordId = '' } = useParams()
   const navigate = useNavigate()

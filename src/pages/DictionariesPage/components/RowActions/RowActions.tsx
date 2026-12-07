@@ -2,7 +2,7 @@ import { Button } from '../../../../components/UI/Button'
 import type { RowActionsProps } from './RowActions.types'
 import styles from './RowActions.module.scss'
 
-/** Порядок у формах, вимкнення і видалення запису */
+/** Order in forms, disabling and deleting an entry */
 export const RowActions = ({
   isFirst,
   isLast,

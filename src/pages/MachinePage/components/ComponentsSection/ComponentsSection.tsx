@@ -7,7 +7,7 @@ import { getComponentReplacement, getMembraneState } from '../../../../lib/machi
 import type { MachineSectionProps } from '../../MachinePage.types'
 import styles from './ComponentsSection.module.scss'
 
-/** Витратні матеріали: днів з заміни і коли міняти. У мембрани — ще стан проти показників нової */
+/** Consumables: days since replacement and when to replace. Membranes also show condition vs. new-membrane readings */
 export const ComponentsSection = ({ machine: { components, lastMetrics } }: MachineSectionProps) => {
   if (!components.length) return null
 

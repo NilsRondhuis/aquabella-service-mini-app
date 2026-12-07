@@ -32,9 +32,9 @@ interface ActionResult {
 }
 
 /**
- * Задача: S1 → задача (сервісант) і A6 → деталі (адмін).
- * Виконавець своєї задачі в роботі заповнює звіт; адмін ще й перепризначає, повертає, скасовує.
- * Повідомлення в групу й виконавцям надсилає бекенд
+ * Task: S1 → task (servicer) and A6 → details (admin).
+ * The assignee of their own claimed task fills in the report; the admin can also reassign, reopen and cancel.
+ * The backend sends the group and assignee notifications
  */
 export const TaskPage = () => {
   const { taskId = '' } = useParams()
@@ -58,7 +58,7 @@ export const TaskPage = () => {
       haptic.success()
       setResult({ variant: 'success', text: successText })
     } catch (actionError) {
-      // 409: хтось уже змінив статус (взяв у групі, виконав) — задачу перезавантажено в onSettled
+      // 409: someone already changed the status (claimed in the group, completed) — the task is refetched in onSettled
       if (isApiError(actionError, 409)) {
         haptic.warning()
         setResult({ variant: 'warning', text: 'Статус уже змінився — показуємо актуальні дані' })
@@ -87,12 +87,12 @@ export const TaskPage = () => {
   if (isApiError(error, 404)) return <Placeholder fullScreen icon="🔍" title="Задачу не знайдено" />
   if (error) return <ErrorState fullScreen error={error} onRetry={() => refetch()} />
 
-  // Адмінські дії — тільки адміну й тільки для активних задач
+  // Admin actions — admins only and only for active tasks
   const canManage = isAdmin && isTaskActive(task)
   const overdue = isTaskOverdue(task)
-  // Поради попереднього сервісанта, які адмін передав у задачу (знімок); null — не передавав
+  // Previous servicer's advice passed into the task by the admin (snapshot); null — none passed
   const adviceItems = task.previousAdvice ? getAdviceItems(task.previousAdvice, metrics) : []
-  // Звіт — тільки своя задача в роботі (бекенд перевіряє те саме)
+  // Report — only your own claimed task (the backend checks the same)
   const canReport = task.status === 'claimed' && task.assignee?.id === user.id
 
   const handleReopen = async () => {

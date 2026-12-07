@@ -2,7 +2,7 @@ import type { IncidentCreate, IncidentSeverity, Photo } from '../../api/types'
 import { INCIDENT_LIMITS } from '../../constants/incident'
 
 export interface IncidentFormValues {
-  /** null — ще не вибрано: серйозність сервісант обирає свідомо */
+  /** null — not chosen yet: the servicer picks the severity deliberately */
   severity: IncidentSeverity | null
   description: string
   photos: Photo[]
@@ -25,7 +25,7 @@ export const validateIncidentForm = ({ severity, description }: IncidentFormValu
 export const isIncidentFormDirty = ({ severity, description, photos }: IncidentFormValues) =>
   Boolean(severity || description.trim() || photos.length)
 
-/** Тіло POST /api/incidents. Викликати після успішної валідації */
+/** POST /api/incidents body. Call after successful validation */
 export const toIncidentCreateBody = (machineId: string, values: IncidentFormValues): IncidentCreate => ({
   machineId,
   severity: values.severity ?? 'yellow',

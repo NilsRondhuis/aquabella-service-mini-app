@@ -3,7 +3,7 @@ import type { DictionaryResult } from '../../DictionariesPage.types'
 
 export interface MetricEditorProps {
   metric: MetricDefinition
-  /** Решта показників — щоб не створити дубль назви */
+  /** The other metrics — to avoid a duplicate label */
   others: MetricDefinition[]
   isFirst: boolean
   isLast: boolean

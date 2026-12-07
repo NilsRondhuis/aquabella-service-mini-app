@@ -1,7 +1,7 @@
 export interface TabItem<T extends string> {
   value: T
   label: string
-  /** Лічильник поруч із назвою */
+  /** Counter next to the label */
   count?: number
 }
 

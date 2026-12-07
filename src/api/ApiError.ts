@@ -5,7 +5,7 @@ type ErrorBody = components['schemas']['Error']
 const isErrorBody = (value: unknown): value is ErrorBody =>
   typeof value === 'object' && value !== null && 'message' in value
 
-/** Помилка API. `status: 0` — мережа недоступна */
+/** API error. `status: 0` means the network is unreachable */
 export class ApiError extends Error {
   readonly status: number
 
@@ -19,7 +19,7 @@ export class ApiError extends Error {
     return ApiError.fromStatus(response.status, body, response.statusText)
   }
 
-  /** Для XHR: статус і розібране тіло відповіді */
+  /** For XHR: status and the parsed response body */
   static fromStatus(status: number, body: unknown, fallbackMessage = '') {
     return new ApiError(status, isErrorBody(body) ? body.message : fallbackMessage)
   }
@@ -34,7 +34,7 @@ export class ApiError extends Error {
 export const isApiError = (error: unknown, status?: number): error is ApiError =>
   error instanceof ApiError && (status === undefined || error.status === status)
 
-/** Загальний текст для UI. `message` бекенду — для розробника, у UI не показуємо (§7 ТЗ) */
+/** Generic text for the UI. The backend `message` is for developers and is never shown in the UI (spec §7) */
 export const getErrorText = (error: unknown) => {
   if (!(error instanceof ApiError)) return 'Щось пішло не так'
 

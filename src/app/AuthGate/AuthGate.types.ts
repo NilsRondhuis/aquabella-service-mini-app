@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 export interface AuthGateProps {
-  /** false — застосунок відкрито не в Telegram (немає initData) */
+  /** false — the app was opened outside Telegram (no initData) */
   isTelegram: boolean
   children: ReactNode
 }

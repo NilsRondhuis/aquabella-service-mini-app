@@ -4,8 +4,8 @@ import { useReplaceSearchParams } from './useReplaceSearchParams'
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
 
 /**
- * Місяць статистики в адресі (?month=YYYY-MM) — «Назад» зі звіту повертає на той самий місяць.
- * Без параметра, невалідний чи майбутній — поточний. Інші параметри (напр. ?tab=) не чіпає
+ * Stats month in the URL (?month=YYYY-MM) — "Back" from a report returns to the same month.
+ * Missing, invalid or future → current month. Other params (e.g. ?tab=) are left untouched
  */
 export const useMonthParam = () => {
   const [searchParams, setSearchParams] = useReplaceSearchParams()

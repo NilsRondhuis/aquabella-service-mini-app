@@ -8,9 +8,9 @@ import styles from './PreviousAdvice.module.scss'
 const FOOTER = 'Відмітьте, щоб передати ці поради виконавцю: вони будуть в оповіщенні в групі й у деталях задачі'
 
 /**
- * Поради попереднього сервісанта (як «На цей візит» на картці) — випадним списком.
- * Відмічені йдуть у задачу знімком (previousAdvice): в оповіщення в групі й у деталі задачі.
- * «Роботи» — без галочки: адмін переносить їх у список робіт задачі нижче
+ * Previous servicer's advice (like "For this visit" on the card) as a collapsible list.
+ * Checked items are copied into the task as a snapshot (previousAdvice): into the group post and the task details.
+ * "Work" has no checkbox: the admin moves it into the task's work list below
  */
 export const PreviousAdvice = ({ items, selected, onChange }: PreviousAdviceProps) => {
   const [isOpen, setIsOpen] = useState(false)

@@ -3,7 +3,7 @@ import { Section } from '../../../../components/UI/Section'
 import { formatMonth, formatNumber } from '../../../../lib/format'
 import type { MeterHistorySectionProps } from './MeterHistorySection.types'
 
-/** Історія за 12 місяців (бекенд віддає нові першими) */
+/** 12-month history (the backend returns newest first) */
 export const MeterHistorySection = ({ readings }: MeterHistorySectionProps) => {
   if (!readings.length) return null
 

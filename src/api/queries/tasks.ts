@@ -3,12 +3,12 @@ import { api, unwrap } from '../client'
 import type { Task, TaskCreate, TaskStatus } from '../types'
 import { statsQueryKey } from './stats'
 
-// Усі ключі задач під одним префіксом — після будь-якої дії оновлюємо списки й лічильники разом
+// All task keys share one prefix — after any action, lists and counters refresh together
 export const tasksQueryKey = ['tasks'] as const
 
 const taskQueryKey = (id: string) => [...tasksQueryKey, 'item', id] as const
 
-/** S1: тільки поточні — взяті мною в роботу; історія виконаних тут не потрібна (§5 ТЗ) */
+/** S1: current tasks only — the ones I have claimed; completed history is not needed here (spec §5) */
 export const useMyTasksQuery = () =>
   useQuery({
     queryKey: [...tasksQueryKey, 'mine'],
@@ -16,7 +16,7 @@ export const useMyTasksQuery = () =>
       unwrap(api.GET('/api/tasks', { params: { query: { scope: 'mine', status: 'claimed' } }, signal })),
   })
 
-/** A6: усі задачі з певним статусом (тільки адмін) */
+/** A6: all tasks with a given status (admin only) */
 export const useTasksQuery = (status: TaskStatus) =>
   useQuery({
     queryKey: [...tasksQueryKey, 'all', status],
@@ -43,7 +43,7 @@ const useTaskMutation = <TVariables>(mutationFn: (variables: TVariables) => Prom
   return useMutation({
     mutationFn,
     onSuccess: (task) => queryClient.setQueryData(taskQueryKey(task.id), task),
-    // 409 теж: статус уже змінився — перезавантажуємо задачу, списки, лічильники й «зараз у роботі»
+    // On 409 too: the status has already changed — refetch the task, lists, counters and "in progress now"
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: tasksQueryKey }),

@@ -3,10 +3,10 @@ import { InfoRow } from '../../../../components/UI/InfoRow'
 import { Section } from '../../../../components/UI/Section'
 import type { MachineSectionProps } from '../../MachinePage.types'
 
-/** «На цей візит» — що передав попередній сервісант. Виділено: це робота на зараз */
+/** "For this visit" — what the previous servicer handed over. Highlighted: this is the work for now */
 export const VisitPlanSection = ({ machine }: MachineSectionProps) => {
   const { metrics } = useDictionaryMaps()
-  // works — вільний текст попереднього сервісанта; InfoRow зберігає переноси рядків
+  // works — free text from the previous servicer; InfoRow preserves line breaks
   const { works, watchMetrics = [], materials, comment } = machine.nextVisitPlan
 
   if (!works && !watchMetrics.length && !materials && !comment) return null

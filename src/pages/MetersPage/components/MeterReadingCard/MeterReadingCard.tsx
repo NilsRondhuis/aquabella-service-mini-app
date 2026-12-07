@@ -3,7 +3,7 @@ import { Section } from '../../../../components/UI/Section'
 import { formatDateTime, formatMonth, formatNumber } from '../../../../lib/format'
 import type { MeterReadingCardProps } from './MeterReadingCard.types'
 
-/** Внесені показання за поточний місяць — замість форми (409 або щойно збережено) */
+/** Readings entered for the current month — shown instead of the form (409 or just saved) */
 export const MeterReadingCard = ({ reading, justSaved }: MeterReadingCardProps) => (
   <Section
     header={justSaved ? '✅ Показання збережено' : `Показання за ${formatMonth(reading.month)} уже внесено`}

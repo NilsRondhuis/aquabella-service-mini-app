@@ -18,7 +18,7 @@ export const useCreateMeterReadingMutation = (machineId: string) => {
   return useMutation({
     mutationFn: (body: MeterReadingCreate) =>
       unwrap(api.POST('/api/machines/{id}/meter-readings', { params: { path: { id: machineId } }, body })),
-    // 409 теж означає, що показання вже є, — оновлюємо історію в обох випадках
+    // 409 also means the reading already exists — refresh the history in both cases
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: meterReadingsQueryKey(machineId) }),

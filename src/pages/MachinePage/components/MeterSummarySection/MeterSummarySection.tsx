@@ -4,7 +4,7 @@ import { Section } from '../../../../components/UI/Section'
 import { formatMonth, formatNumber } from '../../../../lib/format'
 import type { MachineSectionProps } from '../../MachinePage.types'
 
-/** Останні показання лічильників */
+/** Latest meter readings */
 export const MeterSummarySection = ({ machine: { lastMeterReading } }: MachineSectionProps) => (
   <Section header={lastMeterReading ? `Лічильники · ${formatMonth(lastMeterReading.month)}` : 'Лічильники'}>
     {lastMeterReading ? (

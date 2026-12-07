@@ -11,7 +11,7 @@ import { ROUTES } from '../../../../constants/routes'
 import { formatDate } from '../../../../lib/format'
 import type { MachineSectionProps } from '../../MachinePage.types'
 
-/** Останні 3 звіти автомата; повна історія — у Google Sheets */
+/** The machine's last 3 reports; full history lives in Google Sheets */
 export const ServiceHistorySection = ({ machine }: MachineSectionProps) => {
   const navigate = useNavigate()
   const { workTypes } = useDictionaryMaps()

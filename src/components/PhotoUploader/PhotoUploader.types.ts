@@ -1,10 +1,10 @@
 import type { Dispatch, SetStateAction } from 'react'
 import type { Photo } from '../../api/types'
 
-/** Фото, яке ще стискається, вантажиться або не завантажилось */
+/** A photo that is still compressing, uploading, or failed to upload */
 export interface PendingPhoto {
   localId: string
-  /** object URL стисненого файла; немає, поки стискається */
+  /** Object URL of the compressed file; absent while compressing */
   previewUrl?: string
   blob?: Blob
   /** 0–1 */
@@ -14,10 +14,10 @@ export interface PendingPhoto {
 }
 
 export interface PhotoUploaderProps {
-  /** Фото прив'язується до автомата ще до звіту чи проблеми */
+  /** Photos are attached to the machine even before the report or incident exists */
   machineId: string
   photos: Photo[]
-  /** Стан черги — у батька: він блокує надсилання, поки щось вантажиться */
+  /** Queue state lives in the parent: it blocks submitting while anything is uploading */
   pending: PendingPhoto[]
   setPending: Dispatch<SetStateAction<PendingPhoto[]>>
   limit: number

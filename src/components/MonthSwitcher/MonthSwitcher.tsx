@@ -2,7 +2,7 @@ import { formatMonthTitle, getCurrentMonth, shiftMonth } from '../../lib/format'
 import type { MonthSwitcherProps } from './MonthSwitcher.types'
 import styles from './MonthSwitcher.module.scss'
 
-/** ◀️ Листопад 2026 ▶️ — далі поточного місяця не можна */
+/** ◀️ November 2026 ▶️ — cannot go past the current month */
 export const MonthSwitcher = ({ month, onChange }: MonthSwitcherProps) => {
   const isCurrent = month >= getCurrentMonth()
   const go = (months: number) => onChange(shiftMonth(month, months))

@@ -1,9 +1,9 @@
-// Стиснення фото перед завантаженням (§5 ТЗ, S3): ~1600 px по довшій стороні, JPEG ~0.8
+// Compress photos before upload (spec §5, S3): ~1600 px on the longer side, JPEG ~0.8
 
 const MAX_SIDE = 1600
 const JPEG_QUALITY = 0.8
 
-// <img> сам повертає фото за EXIF-орієнтацією (image-orientation: from-image за замовчуванням)
+// <img> rotates the photo by EXIF orientation itself (image-orientation: from-image by default)
 const loadImage = async (file: Blob) => {
   const url = URL.createObjectURL(file)
   try {
@@ -16,7 +16,7 @@ const loadImage = async (file: Blob) => {
   }
 }
 
-/** @throws Error — формат, який браузер не розкодовує (напр. HEIC на Android) */
+/** @throws Error — a format the browser cannot decode (e.g. HEIC on Android) */
 export const compressImage = async (file: Blob): Promise<Blob> => {
   const image = await loadImage(file)
   const scale = Math.min(1, MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight))

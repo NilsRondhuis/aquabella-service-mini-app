@@ -13,11 +13,11 @@ interface DescriptionOptions {
 
 const getDescription = ({ enabled, total, suggestPhotos }: DescriptionOptions) => {
   if (enabled) return `${total} / ${REPORT_LIMITS.PHOTOS}`
-  // Для 🟡/🔴 нагадуємо про фото, навіть коли блок вимкнено
+  // For 🟡/🔴, remind about photos even when the block is off
   return suggestPhotos ? '📷 Варто додати фото проблеми' : 'Увімкніть, щоб додати фото'
 }
 
-/** До 10 фото. Стискаємо до ~1600 px і вантажимо одразу після вибору */
+/** Up to 10 photos. Compress to ~1600 px and upload right after selection */
 export const PhotosStep = ({
   machineId,
   photos,

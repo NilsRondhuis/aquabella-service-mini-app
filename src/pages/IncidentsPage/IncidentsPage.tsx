@@ -21,13 +21,13 @@ const EMPTY_TEXT = {
   resolved: 'Закритих проблем ще немає',
 } as const
 
-/** A8 — проблеми, про які повідомили сервісанти (S5 або бот). Тап → деталі */
+/** A8 — problems reported by servicers (S5 or the bot). Tap → details */
 export const IncidentsPage = () => {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useReplaceSearchParams()
   const tab = INCIDENT_TABS.find((value) => value === searchParams.get('status')) ?? 'open'
 
-  // Лічильник відкритих — у вкладці; той самий запит, що й список «Відкриті»
+  // Open count in the tab; same request as the "Open" list
   const openIncidents = useIncidentsQuery('open')
   const { data: incidents, error, isPending, refetch } = useIncidentsQuery(tab)
 
@@ -52,7 +52,7 @@ export const IncidentsPage = () => {
       <Tabs
         label="Статус проблем"
         value={tab}
-        // replace: перемикання вкладок не додає кроків для BackButton
+        // replace: switching tabs does not add BackButton steps
         onChange={(status) => setSearchParams({ status })}
         items={INCIDENT_TABS.map((value) => ({
           value,
